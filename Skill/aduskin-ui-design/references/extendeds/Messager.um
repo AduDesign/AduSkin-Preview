@@ -1,0 +1,50 @@
+# Messenger 消息通知
+
+命名空间：`AduSkin.Extendeds.Messages`。以下依据当前公开 API，旧版安装包请先确认支持情况。
+
+
+Messenger 是进程内发布/订阅工具，不会显示 Toast、弹窗或系统通知。可用 `Messenger.Default` 共享实例，也可创建 `new Messenger()` 隔离某个文档或业务会话。
+
+## 常用 API
+
+| 成员 | 用途 |
+| --- | --- |
+| `Register<TMessage>(recipient, action)` | 注册无 token 的消息 |
+| `Register<TMessage>(recipient, token, action)` | 注册指定消息类型和 token 的接收方法 |
+| `Send<TMessage>(message)` / `Send<TMessage>(message, token)` | 同步发送消息 |
+| `Unregister(recipient)` | 注销接收者的全部消息 |
+| `Unregister<TMessage>(recipient, token)` | 注销指定类型和 token 的订阅 |
+| `Unregister<TMessage>(recipient, token, action)` | 精确注销到接收方法 |
+
+## 示例与限制
+
+```csharp
+using System;
+using AduSkin.Extendeds.Messages;
+
+public sealed class StatusSubscriber : IDisposable
+{
+    private readonly Messenger _messenger;
+    private const string Token = "device-status";
+    public string LastMessage { get; private set; } = "";
+
+    public StatusSubscriber(Messenger messenger)
+    {
+        _messenger = messenger;
+        _messenger.Register<string>(this, Token, OnStatus);
+    }
+
+    private void OnStatus(string message) => LastMessage = message;
+    public void Dispose() => _messenger.Unregister<string>(this, Token);
+}
+```
+
+发送方使用同一 Messenger 实例：`Messenger.Default.Send<string>("设备已连接", "device-status");`，接收方以 `new StatusSubscriber(Messenger.Default)` 创建并由页面或 ViewModel 持有，关闭时 Dispose。示例仅展示消息接收；绑定到 UI 的属性需按项目 MVVM 方式发送属性变化通知。
+
+- 注册与发送必须使用相同的泛型消息类型及相等的 token。不带 token 的重载使用 null；它不会接收带 token 的消息。不要依赖消息基类/接口的多态广播。
+- 当前实现保存方法信息并对 recipient 反射调用。优先使用接收者自身的实例方法组，如 `OnStatus`；不要注册捕获局部变量的闭包或其他对象的实例方法，否则方法目标可能与 recipient 不一致。
+- 回调在 Send 调用线程同步执行，不自动切换 UI 线程。后台线程发来的消息若修改 WPF 界面，接收方应使用 Dispatcher 调度；不要在回调中执行耗时任务或传入 async void 回调。
+- 回调异常会从 Send 传播并中断本次后续投递；反射调用可能包装异常。业务回调按需要处理自身异常。
+- 弱引用不代替生命周期管理。避免重复 Register；页面关闭时用 `Unregister(recipient)` 清除其全部订阅，或用 `Unregister<TMessage>(recipient, token)` 精确注销。还可传原 action 精确到方法。
+- 当前实现不提供完整的并发同步；注册、发送和注销应在应用约定的同一线程进行。
+

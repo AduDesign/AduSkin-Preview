@@ -21,6 +21,10 @@
 	<AduSkin:AduPieChart
 		Grid.Row="1"
 		Height="300"
+		AduAttach:ChartAttach.ShowLabels="True"
+		AduAttach:ChartAttach.LabelFormat="{}{2} {1:P0}"
+		AduAttach:ChartAttach.EnableLoadAnimation="True"
+		AduAttach:ChartAttach.AnimationDuration="800"
 		Background="Transparent"
 		Series="{Binding ItemsSource}" />
 </Grid>

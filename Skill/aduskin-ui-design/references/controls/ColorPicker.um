@@ -20,6 +20,7 @@
 | `Blue` | 蓝色通道，取值范围为 0～255。 | `byte` | `0` |
 | `Alpha` | 透明度通道，取值范围为 0～255；0 表示完全透明，255 表示完全不透明。 | `byte` | `255` |
 | `IsShowAlpha` | 是否显示手动选择 Tab 的透明度滑条。 | `bool` | `True` |
+| `IsAlphaEnabled` | 是否允许透明颜色。关闭后隐藏透明度滑条，所有入口选择的颜色 Alpha 固定为 255。 | `bool` | `True` |
 | `ColorChangedCommand` | 颜色变化命令接口。当前版本保留该属性，但控件内部尚未调用命令，业务代码应优先绑定 `SelectedColor`。 | `ICommand` | `null` |
 
 ## AduColorPickerButton 依赖属性
@@ -30,6 +31,7 @@
 | `BoundPresetColors` | 传递给 Popup 内颜色选择器的绑定预设。 | `IEnumerable<Color>` | `null` |
 | `DefaultColor` | 默认颜色接口。当前版本只保存该值，不会自动重置 `SelectedColor`。 | `Color` | `Colors.Red` |
 | `IsDropDownOpen` | Popup 是否打开，默认支持双向绑定。 | `bool` | `False` |
+| `IsAlphaEnabled` | 是否允许透明颜色，同时传递给 Popup 中的取色器。 | `bool` | `True` |
 | `ColorChangedCommand` | 传递给内部颜色选择器的颜色变化命令接口。当前版本尚未自动执行。 | `ICommand` | `null` |
 | `CornerRadius` | 颜色按钮的圆角。 | `CornerRadius` | `4` |
 
@@ -70,11 +72,26 @@ Tab 标题跟随应用通过 `LanguageManager` 设置的语言。运行时变更
     SelectionModes="BoundPresets" />
 ```
 
-`AduColorPickerButton` 使用相同的绑定。点击色块立即写入 `SelectedColor`，并保留该色块的 Alpha。
+`AduColorPickerButton` 使用相同的绑定。点击色块立即写入 `SelectedColor`，启用透明度时保留该色块的 Alpha。
+
+## 禁用透明度
+
+纯色场景可在完整面板或下拉按钮上设置 `IsAlphaEnabled="False"`。
+
+```xml
+<AduSkin:AduColorPicker
+    IsAlphaEnabled="False"
+    SelectedColor="{Binding SelectedColor, Mode=TwoWay}" />
+<AduSkin:AduColorPickerButton
+    IsAlphaEnabled="False"
+    SelectedColor="{Binding SelectedColor, Mode=TwoWay}" />
+```
 
 ## 使用说明
 
 - 手动选择页从上到下显示色相滑条、透明度滑条与颜色区。拖动颜色区可调整饱和度和亮度。
+- 设置 `IsAlphaEnabled="False"` 可禁用透明度，适用于纯色主题、文字和边框配色。HEX 输入、绑定预设及外部传入的颜色均按 Alpha=255 处理，HEX 和 ARGB 显示、复制同步反映此结果。重新启用后可继续调整透明度。
+- `IsShowAlpha="False"` 仅控制滑条显示，颜色仍可保留透明度。
 - 手动选择停用时，HEX 输入框为只读。仍可复制 HEX 和 ARGB，也可通过绑定更新 `SelectedColor`。
 - 六位 HEX 使用完全不透明的颜色。八位 HEX 的顺序为 `AARRGGBB`。
 - ARGB 以 `(A,R,G,B)` 格式显示，例如 `(255,255,255,255)`。两行的复制按钮分别复制各自显示的文本。

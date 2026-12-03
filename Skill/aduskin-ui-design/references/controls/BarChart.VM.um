@@ -1,3 +1,4 @@
+// 以下 ProductSeries 同时供横向、纵向、分组和堆叠示例使用；无需为方向切换转换数据。
 using AduSkin.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;

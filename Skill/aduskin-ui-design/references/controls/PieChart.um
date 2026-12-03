@@ -18,10 +18,10 @@ AduPieChart 是饼图控件，用于展示多个分类在整体中的占比。�
 | 名称 | 描述 | 数据类型 | 默认值 |
 | --- | --- | --- | --- |
 | `Value` | 当前扇区的数值。仅大于 `0` 且可见的数据参与绘制。 | `double` | `0` |
-| `Name` | 扇区名称，显示在图例和悬浮提示中。 | `string` | `null` |
+| `Name` | 扇区名称，显示在图例和悬浮提示中，也可通过标签格式参数 `2` 显示在外侧标签中。 | `string` | `null` |
 | `Fill` | 扇区填充颜色。 | `Brush` | `Transparent` |
-| `Stroke` | 线条颜色，继承自系列基类。 | `Brush` | `DarkCyan` |
-| `StrokeThickness` | 线条粗细，继承自系列基类。 | `double` | `2.0` |
+| `Stroke` | 继承自系列基类；当前饼图绘制不使用此属性。 | `Brush` | `DarkCyan` |
+| `StrokeThickness` | 继承自系列基类；当前饼图绘制不使用此属性。 | `double` | `2.0` |
 | `IsVisible` | 当前扇区是否参与绘制。图例点击会切换该值。 | `bool` | `True` |
 
 ## 常用附加属性
@@ -30,20 +30,31 @@ AduPieChart 是饼图控件，用于展示多个分类在整体中的占比。�
 | `AduAttach:HeaderAttach.Header` | 图表标题内容。 | `null` |
 | `AduAttach:HeaderAttach.Visible` | 是否显示标题区域。 | `Visible` |
 | `AduAttach:LegendAttach.Visible` | 是否显示图例区域。 | `Visible` |
-| `AduAttach:ChartAttach.ShowLabels` | 是否在扇区内部显示标签。 | `True` |
-| `AduAttach:ChartAttach.LabelFormat` | 标签格式，格式参数包含数值和百分比。 | `{1:P0}` |
-| `AduAttach:ChartAttach.EnableLoadAnimation` | 数据变化时是否启用加载动画。 | `True` |
+| `AduAttach:ChartAttach.ShowLabels` | 是否显示饼图外侧的引线标签。 | `True` |
+| `AduAttach:ChartAttach.LabelFormat` | 标签格式，参数依次为数值、百分比、系列名称。 | `{1:P0}` |
+| `AduAttach:ChartAttach.EnableLoadAnimation` | 初次加载和数据集合变化时是否启用加载动画。 | `True` |
 | `AduAttach:ChartAttach.AnimationDuration` | 加载动画时长，单位为毫秒。 | `800` |
 | `AduAttach:BorderAttach.CornerRadius` | 图表外框圆角。 | `10` |
 
 ## 使用说明
 - `Series` 中 `IsVisible=True` 且 `Value>0` 的项会参与总数和百分比计算。
 - `InnerRadiusRatio=0` 时为实心饼图；设置为 `0.3`、`0.5` 等值可形成不同粗细的环形图。
-- 标签文本由 `ChartAttach.LabelFormat` 控制；参数 `0` 表示数值，参数 `1` 表示百分比。
-- 扇区角度过小时，控件会自动不绘制扇区内部标签，避免文字拥挤。
+- 标签在饼图外侧通过折线连接对应扇区，实心饼图和环形图均支持；加载动画完成后显示。
+- 引线由斜段和加长的水平段组成，靠近水平轴的标签也会保留垂直偏移，使折点更清晰。标签密集时统一排到饼图两侧，优先保证文字可读。
+- 默认不绘制扇区描边和控件外框；需要外框时可显式设置 `BorderThickness`、`BorderBrush`。
+- 初次加载和数据集合变化时，从 X 轴正方向（3 点钟方向）逆时针依次展开各扇区，并平滑减速收尾。动画时长仍由 `ChartAttach.AnimationDuration` 控制；关闭 `ChartAttach.EnableLoadAnimation` 时直接显示完整饼图。
+- 标签文本由 `ChartAttach.LabelFormat` 控制；参数 `0` 表示数值，参数 `1` 表示百分比，参数 `2` 表示系列名称。例如 `{2} {1:P0}` 显示名称和占比。
+- 控件会为标签预留空间，并在左右两侧分别避让重叠。过长文本显示省略号；高度不足时优先显示占比较大的系列，其余可通过图例或悬浮提示查看。
 - 图例会显示扇区颜色、名称和百分比，点击图例项可切换该扇区是否显示。
 - 鼠标悬浮扇区时，扇区会外扩并显示名称、数值和百分比。
 - 当没有可显示数据时，控件会显示空数据提示。
+
+## 标签格式示例
+- `{1:P0}`：仅显示占比，例如 `25%`（默认）。
+- `{2} {1:P0}`：显示系列名称和占比，例如 `学校发展 25%`。
+- `{2}: {0:N0} ({1:P1})`：显示名称、数值和占比，例如 `学校发展: 120 (25.0%)`。
+
+显示文本的数字格式遵循当前区域设置。XAML 中设置以 `{` 开头的格式字符串时，使用 `{}` 转义，例如 `AduAttach:ChartAttach.LabelFormat="{}{2} {1:P0}"`。
 
 ## 典型场景
 - 分类销售额、订单量或用户来源占比。

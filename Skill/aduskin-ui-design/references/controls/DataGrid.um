@@ -2,6 +2,8 @@ AduDataGrid 是基于 `DataGrid` 的增强控件，支持多选同步、列筛�
 
 以下默认值以 `AduDataGrid` 默认样式为准；继承自 WPF `DataGrid` 的属性只列出页面示例和模板中常用的部分。
 
+行头使用 WPF 原生选择交互，支持 Ctrl、Shift 多选；左上角三角按钮执行 DataGrid.SelectAllCommand，单选时禁用，再次点击仍执行全选。业务布尔值列的复选框不受影响。
+
 ## 依赖属性
 | 名称 | 描述 | 数据类型 | 默认值 |
 | --- | --- | --- | --- |
@@ -10,7 +12,7 @@ AduDataGrid 是基于 `DataGrid` 的增强控件，支持多选同步、列筛�
 | `HeadersVisibility` | 行头和列头的显示方式。 | `DataGridHeadersVisibility` | `Column` |
 | `FrozenColumnCount` | 左侧冻结列数量。 | `int` | `0` |
 | `GridLinesVisibility` | 网格线显示方式。 | `DataGridGridLinesVisibility` | `All` |
-| `RowHeaderWidth` | 行头宽度，设置大于 0 时可显示行选择复选框区域。 | `double` | `0` |
+| `RowHeaderWidth` | 行头宽度；配合 HeadersVisibility=All 显示行头和左上角全选按钮。 | `double` | `0` |
 | `RowHeight` | 数据行高度。 | `double` | `30` |
 | `SelectionMode` | 选择模式。 | `DataGridSelectionMode` | `Extended` |
 | `SelectionUnit` | 选择单位。 | `DataGridSelectionUnit` | `FullRow` |
@@ -27,8 +29,6 @@ AduDataGrid 是基于 `DataGrid` 的增强控件，支持多选同步、列筛�
 | `BorderThickness` | 控件边框厚度。 | `Thickness` | `1` |
 | `Padding` | 控件内边距。 | `Thickness` | `0` |
 | `FrozenColumnWidthTrigger` | 冻结列阴影刷新触发器，用于强制重新计算冻结区域位置。 | `double` | `0` |
-| `IsMultiselectEnabled` | 是否启用多选以及表头全选能力。 | `bool` | `True` |
-| `CanSelectAllRows` | 是否允许使用表头复选框全选，运行时由 `IsMultiselectEnabled` 和 `SelectionMode` 自动计算。 | `bool` | `自动计算` |
 | `IsScrollViewerEnabled` | 是否启用控件内置的滚动视图模板。 | `bool` | `True` |
 | `AduSelectedItems` | 与当前选中项同步的集合，支持双向绑定。 | `IList` | `null` |
 

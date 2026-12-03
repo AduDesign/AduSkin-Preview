@@ -1,0 +1,77 @@
+# UndoRedoManager 撤销与重做
+
+
+`AduSkin.Extendeds.UndoRedo.UndoRedoManager` 为每个文档或编辑会话维护独立的内存历史。
+不依赖蓝图或工作流，其他 WPF 应用引用 AduSkin 后可以直接使用。
+
+## 常用 API
+
+| 成员 | 用途 |
+| --- | --- |
+| `MaxStackSize` | 每个历史栈的最大条数，默认 100，仅接受正数 |
+| `CanUndo` / `CanRedo` | 是否可以撤销或重做 |
+| `UndoCount` / `RedoCount` | 两个栈的条数 |
+| `NextUndoDescription` / `NextRedoDescription` | 下一步操作的描述，无记录时为 null |
+| `ExecuteCommand(command)` | 执行新操作并记录，同时清空重做栈 |
+| `RecordCommand(command)` | 记录已经执行的操作，不会再次执行，同时清空重做栈 |
+| `Undo()` / `Redo()` | 撤销或重做一步，无记录时直接返回 |
+| `TrackProperties(source, params propertyNames)` | 监听指定公开可读写属性；不传属性名时监听全部此类属性，返回可释放句柄 |
+| `TrackCollection(collection, trackItemProperties, params itemPropertyNames)` | 监听集合结构，可选监听集合项属性，返回可释放句柄 |
+| `GetUndoHistory()` / `GetRedoHistory()` | 按下一步执行顺序枚举历史描述 |
+| `Clear()` | 清空历史，不修改业务数据，也不解除监听 |
+
+管理器自身提供属性通知；按钮命令的 CanExecute 仍需按项目 MVVM 方式刷新。
+
+## 自动记录示例
+
+```csharp
+using AduSkin.Extendeds.UndoRedo;
+
+var history = new UndoRedoManager { MaxStackSize = 100 };
+// model 实现 INotifyPropertyChanged，Name 为公开可读写属性。
+using var tracker = history.TrackProperties(model, "Name");
+model.Name = "新名称";
+history.Undo();
+history.Redo();
+```
+
+- `TrackCollection(items, true, "Name")` 可以监听 ObservableCollection 的结构及元素属性变化；监听器在页面关闭时需要 Dispose。
+- null 或空属性名的批量通知会比较已监听属性，并把本次变化合并为一个撤销步骤。
+- 自定义操作实现 `AduSkin.Utility.Commands.ICommand`；通过 ExecuteCommand 执行，已经执行的操作用 RecordCommand 记录。MacroCommand 可以组合多个命令。
+- 同一修改不要重复注册自动监听，也不要同时由多个管理器记录。初始化数据宜在开启监听之前完成。
+- 所有操作及被监听的数据修改应在同一线程完成。执行命令期间禁止重入修改历史。
+- 执行、撤销或重做抛异常时，异常会继续传递，历史不会迁移到另一栈。命令自身必须负责部分执行后的业务数据恢复；组合命令也不提供事务回滚。
+- 属性和集合快照保存对象引用，不深拷贝，不递归监听嵌套对象，不持久化历史。嵌套数据应单独监听或由自定义命令保存快照。
+- Clear 只清空历史，不解除监听。历史可能持有被编辑对象，切换文档时应清理历史并释放监听器。
+
+当前功能随 WPF 类库发布；跨平台使用需先提取独立类库。异步命令和跨线程并发不在当前支持范围内。
+
+## 自定义操作接口
+
+自定义命令实现 `AduSkin.Utility.Commands.ICommand` 的只读 `Description`、无参数 `Execute()` 和 `Undo()`。该接口不是 WPF 的 `System.Windows.Input.ICommand`，也不是 RelayCommand。
+
+```csharp
+using System;
+
+public sealed class RenameCommand : AduSkin.Utility.Commands.ICommand
+{
+    private readonly Action<string> _setName;
+    private readonly string _oldName;
+    private readonly string _newName;
+
+    public RenameCommand(Action<string> setName, string oldName, string newName)
+    {
+        _setName = setName ?? throw new ArgumentNullException(nameof(setName));
+        _oldName = oldName;
+        _newName = newName;
+    }
+
+    public string Description => "重命名";
+    public void Execute() => _setName(_newName);
+    public void Undo() => _setName(_oldName);
+}
+```
+
+调用示例：`history.ExecuteCommand(new RenameCommand(value => model.Name = value, model.Name, "新名称"));`。同一字段使用此方式时不要再通过 TrackProperties 重复记录。
+
+MacroCommand 的构造函数接受描述和可选的操作集合，也可用 AddCommand 添加子操作；执行按添加顺序、撤销按逆序，作为一个历史步骤交给管理器。子操作失败不提供自动事务回滚。

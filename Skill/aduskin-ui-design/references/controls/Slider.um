@@ -15,7 +15,7 @@ AduSlider 是一个带 AduSkin 默认样式的滑块控件，继承自 WPF `Slid
 ## 路由事件
 | 名称 | 描述 |
 | --- | --- |
-| `DropValueChanged` | 在鼠标拖动滑块头或点击轨道导致值变化完成后触发。 |
+| `DropValueChanged` | 默认在滑块头或轨道收到鼠标左键释放事件时触发；属于鼠标交互通知，不保证值发生变化。 |
 
 ## 常用继承属性
 | 名称 | 描述 | 数据类型 | 默认值 |
@@ -25,7 +25,7 @@ AduSlider 是一个带 AduSkin 默认样式的滑块控件，继承自 WPF `Slid
 | `Maximum` | 最大值。 | `double` | `10` |
 | `Orientation` | 滑块方向。 | `Orientation` | `Horizontal` |
 | `TickPlacement` | 刻度线位置。 | `TickPlacement` | `None` |
-| `TickFrequency` | 刻度间隔。 | `double` | `0` |
+| `TickFrequency` | 刻度间隔。 | `double` | `1` |
 | `IsSnapToTickEnabled` | 是否吸附到刻度。 | `bool` | `False` |
 
 ## 样式说明
@@ -41,8 +41,14 @@ AduSlider 是一个带 AduSkin 默认样式的滑块控件，继承自 WPF `Slid
 - `RepeatButtonWidth` 同时决定横向轨道的厚度和纵向轨道的宽度。
 - `RepeatButtonCornerRadius` 会在 `RepeatButtonWidth` 变化时自动更新为半径值。
 - `IsAutoHideThumb=True` 时，鼠标不在控件上时会隐藏滑块头。
-- `DropValueChanged` 只在拖拽或点击完成后触发，适合需要区分“拖动中”和“确认值”的场景。
-- `IsVideoVisibleWhenPressThumb=True` 时，拖拽中的值变更也会按拖动完成逻辑处理。
+- 默认情况下，`DropValueChanged` 在滑块头或轨道的鼠标左键释放处理逻辑中触发；键盘或绑定更新应使用标准 `ValueChanged`，不能依赖此事件。
+- `DropValueChanged` 当前传出的 `OldValue` 和 `NewValue` 都是触发时的 `Value`；需要变化前的值时由应用自行保存。
+- `IsVideoVisibleWhenPressThumb=True` 时，鼠标按下会设置内部标记，之后 `ValueChanged` 在标记为真时触发 `DropValueChanged`，释放处理不再触发它。当前实现未在释放时重置该标记，不能将它视为严格的拖拽会话状态。
+- `RepeatButtonWidth` 的依赖属性注册默认值为 `2`，应用默认样式后为 `4`；上表采用默认样式值。
+
+## 示例依赖
+- 配套 XAML 展示水平和垂直滑块，各包含四种刻度位置组合；所有滑块绑定同一组 `IntMin`、`IntMax`、`IntValue`，因此值会同步。
+- 配套 VM 是类内部片段，使用 CommunityToolkit.Mvvm 的 `[ObservableProperty]` 和 `[RelayCommand]`；宿主需提供相应依赖、可通知的 `partial` ViewModel 和 DataContext。示例初始值为 `30`，范围为 `0` 到 `100`，并不代表控件默认值。
 
 ## 典型场景
 - 音量、亮度、进度、比例调节。

@@ -1,0 +1,110 @@
+﻿# LoopTaskManager 轮询任务
+
+用于周期性状态检查、数据刷新和后台监控。普通轮询继承 LoopTaskBase，组合轮询继承 CompositeLoopTaskBase。
+
+## 类型与成员
+
+| 类型/成员 | 用途 |
+| --- | --- |
+| ILoopTask | 轮询任务接口 |
+| LoopTaskBase | 普通轮询基类，实现 ExecuteAsync |
+| CompositeLoopTaskBase | 一个 Task 内注册多项独立周期 Action |
+| LoopTaskManager.Instance | 任务管理器单例 |
+| Id / Name | 任务标识与显示名称 |
+| Interval | 总轮询检查间隔，毫秒；基类默认 5000 |
+| IsRunning | 由管理器维护的运行状态 |
+
+## 管理器方法
+
+| 方法 | 说明 |
+| --- | --- |
+| Register(task) | 注册任务，Id 必须唯一 |
+| Start(id) / Stop(id) | 启动 / 请求取消任务 |
+| RestartAsync(id) | 等待旧轮询结束后重新启动 |
+| UnRegister(id) | 请求停止并注销任务 |
+| StartAll() / StopAll() / RestartAllAsync() | 控制管理器内全部任务 |
+
+Stop 发出取消请求后立即返回；同步 Action 结束后，组合任务才会停止。页面离开时应注销页面创建的任务。
+
+## 普通轮询示例
+
+```csharp
+using System.Threading;
+using System.Threading.Tasks;
+using AduSkin.Extendeds.Tasks;
+
+public sealed class HeartbeatTask : LoopTaskBase
+{
+    public HeartbeatTask()
+    {
+        Name = "心跳检查";
+        Interval = 1000;
+    }
+
+    public override Task ExecuteAsync(CancellationToken token)
+    {
+        token.ThrowIfCancellationRequested();
+        // 在这里执行一次业务检查，不必另写 while 循环。
+        return Task.CompletedTask;
+    }
+}
+```
+
+## 组合轮询任务
+
+普通任务继承 `LoopTaskBase`，组合任务继承 `CompositeLoopTaskBase`。
+组合任务在一个 Task 内保存多个功能，每轮遍历功能集合，到期执行、未到期跳过。
+它仍通过现有的 `LoopTaskManager` 注册、启动、停止和重启。
+
+### 注册功能
+
+在构造函数中调用 `RegisterAction(名称, 间隔毫秒数, Action)`：
+
+```csharp
+using System;
+using AduSkin.Extendeds.Tasks;
+
+public sealed class DeviceChecks : CompositeLoopTaskBase
+{
+    public DeviceChecks(Action checkVariables, Action checkInspection)
+    {
+        Name = "设备检查";
+        Interval = 1000;
+        RegisterAction("变量检查", 2000, checkVariables);
+        RegisterAction("点检检查", 5000, checkInspection);
+    }
+}
+```
+
+调用方传入实际业务方法，并且只向管理器注册这一个组合任务：
+
+```csharp
+var checks = new DeviceChecks(CheckVariables, CheckInspection);
+checks.ActionExceptionEvent += (_, e) =>
+{
+    Console.Error.WriteLine($"{e.LoopTask.Name}/{e.ActionName}: {e.Exception}");
+};
+
+LoopTaskManager.Instance.Register(checks);
+LoopTaskManager.Instance.Start(checks.Id);
+// 停止：LoopTaskManager.Instance.Stop(checks.Id);
+// 注销：LoopTaskManager.Instance.UnRegister(checks.Id);
+```
+
+需要退出判断时，可在派生类构造函数中调用 `base(() => IsClosing)`；
+停止条件为 true 时跳过本轮剩余功能，不会自行注销整个组合任务。
+
+### 调度行为
+
+- 所有功能第一次轮询立即执行，随后使用各自的下次执行时间。
+- 总轮询间隔 `Interval` 是检查粒度，建议取各功能间隔的公约数，例如 2000/5000 毫秒取 1000 毫秒。未对齐的周期会等到后续轮询发现到期时才执行。
+- 各功能按注册顺序同步执行；耗时功能会推迟后续功能。管理器在本轮结束后再等待 `Interval`，因此它不是精确定时器。
+- 下次到期时间从功能实际开始时计算。延迟或暂停恢复后只执行一次，不补跑积压轮次；执行失败后仍按正常间隔重试。
+- 使用 `Stopwatch` 单调计时，调整系统日期或时间不会影响间隔判断。
+- 取消和停止条件在每项功能开始前检查；已经开始的同步 Action 需要自行处理耗时操作中的取消。
+- 单项异常通过 `ActionExceptionEvent` 通知，并输出 Trace 诊断；不影响后续功能，也不重复触发管理器的 `ExceptionEvent`。
+- 注册列表只在任务启动前配置。此入口接收同步 Action，不要传入 `async` lambda，以免产生无法等待的 `async void`。
+
+## Demo 对应示例
+
+在 LoopTaskManager 页面查看 Example 2: Composite Loop Task。点击 Start 后，两行分别按 2000 / 5000 毫秒更新次数和最近执行时间；Restart 重启整个组合任务，Stop 停止两项功能。计数在重启后保留。页面卸载会注销示例任务。

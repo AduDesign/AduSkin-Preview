@@ -1,0 +1,4 @@
+interface:
+  display_name: "AduSkin UI 设计"
+  short_description: "使用 AduSkin 构建美观、一致且可运行的 WPF 桌面界面"
+  default_prompt: "使用 $aduskin-ui-design，结合当前项目的 AduSkin 控件与主题，实现符合业务需求的漂亮 WPF 界面，并验证实际布局和交互。"

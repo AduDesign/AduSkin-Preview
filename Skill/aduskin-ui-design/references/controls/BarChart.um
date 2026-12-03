@@ -1,0 +1,76 @@
+AduBarChart 是统一的条形图控件，支持横向、纵向、分组和堆叠。横向条形图与纵向柱状图共用同一套数据处理、绘制、图例和命中检测。
+
+## 核心属性
+
+| 属性 | 默认值 | 说明 |
+| --- | --- | --- |
+| Orientation | Horizontal | Horizontal 横向；Vertical 纵向。方向指柱体延伸方向。 |
+| Labels | null | 分类名称，与 Values 按索引对应，方向切换时不需要换属性。 |
+| Series | null | IEnumerable<AduBarSeries>；系列包含 Name、Values、SeriesColor、IsVisible。 |
+| IsStacked | False | False 分组；True 堆叠。正负值分别从零轴向两侧累加。 |
+| SortDescending | False | 按可见系列分类合计值降序，仅改变绘制顺序。 |
+| BarRatio | 0.72 | 每个分类可用于柱体的比例，范围 (0,1]。 |
+| BarSpacing | 4 | 分组中系列之间的间距；堆叠模式忽略。 |
+| GroupSpacing | 0 | 从分类可用空间中额外扣除的组间距。 |
+| BarCornerRadius | 源码 2；默认样式 5 | 圆角半径，绘制时不超过宽高较小值的一半。 |
+| ValueAxisMaxValue | 0 | 数值轴上限，0 表示自动；超出显式上限的柱体被裁剪，提示保留原始值。 |
+| ValueAxisTickCount | 5 | 数值轴分段数，范围 1～1000。 |
+| ShowAxisLines | False | 是否显示轴线；轴标签仍由 ChartAttach 控制。 |
+| AxisLabelFontSize | 12 | 分类和数值刻度字号。 |
+| AxisLabelForeground | null | 轴文字画刷，null 使用 Foreground。 |
+| AxisStroke / GridStroke | LightGray | ChartAttach 对应画刷未设置时的备用画刷。 |
+| AxisLineThickness / GridLineThickness | 1 / 0.5 | 轴线和网格线粗细。 |
+
+YAxisLabels 保留为 Labels 的兼容别名，支持旧绑定。新代码使用 Labels，不要同时绑定两个名称。
+
+## 使用
+
+合并 AduSkin 主题，在页面声明 AduSkin.Controls 和 AduSkin.AdditionalAttributes 的程序集命名空间。
+ViewModel 提供 Categories 和 ObservableCollection<AduBarSeries> Series。
+
+    <AduSkin:AduBarChart
+        Height="280"
+        Orientation="Vertical"
+        Labels="{Binding Categories}"
+        Series="{Binding Series}"
+        BarCornerRadius="5"
+        AduAttach:ChartAttach.IsDrawingYAxisValues="False" />
+
+切换 Orientation="Horizontal" 即可横向显示；设置 IsStacked="True" 即可堆叠。
+参考 shadcn 的简洁样式，默认使用实色圆角柱体、仅沿数值刻度绘制的浅色网格和小色块图例；通过附加属性隐藏数值刻度可得到更简洁的展示。
+
+## 数据与交互
+
+- AduBarSeries.Values 为 ObservableCollection<double>，内容变化或替换集合都会刷新。新系列默认颜色 CornflowerBlue。
+- 分类数量取标签数和可见系列最大 Values 数量的较大值，标签缺失时显示从 1 开始的序号，数值缺失时留空。
+- 自动范围包含零；NaN 和无穷值不绘制、不参与排序及范围计算。零值没有可命中面积。
+- 分组模式每个系列从零开始；堆叠模式正负分别累计，范围按累计值计算。
+- 点击图例切换 IsVisible，随之重新计算范围、排序和分组宽度。隐藏系列保留在图例中。
+- TooltipAttach.IsShowHoverTooltip 控制提示，提示显示命中分类、系列和原始数值。支持 TooltipAttach 的前景和背景画刷。
+- 在 UI 线程更新集合。普通集合内部修改没有通知，需要替换属性或调用 RequestChartRefresh。
+- ChartAttach.IsDrawingGrid、IsDrawingAxes、IsDrawingXAxisValues、IsDrawingYAxisValues、IsDrawingLegend 控制网格、坐标标签和图例。X/Y 始终指屏幕的物理坐标轴。
+- ChartAttach.ShowLabels 控制柱内数值；LabelFormat 的 {0} 是系列名，{1} 是数值。空间不足时不显示，错误格式回退为原始数值。
+- 支持 HeaderAttach.Header、ContentTemplate、ContentStringFormat、Margin、HorizontalAlignment、Visible、Foreground、FontSize。
+- 图例在底部居中自动换行；使用 LegendAttach.Visible 控制显隐。图例方向、边距和对齐属性暂不参与绘制。
+- 绘制使用 DrawingContext、冻结并复用系列画刷、缓存文字；没有分类虚拟化或自动抽样。
+
+## 旧柱状图迁移
+
+| 旧接口 | 推荐接口 |
+| --- | --- |
+| AduColumnarChart | AduBarChart，Orientation="Vertical" |
+| AduColumnarSeries | AduBarSeries |
+| Labels | Labels |
+| ColumnSpacing | BarSpacing |
+| SeriesSpacing | GroupSpacing |
+| YAxisMaxValue | ValueAxisMaxValue |
+| YAxisTickCount | ValueAxisTickCount |
+| List<double> Values | ObservableCollection<double> Values |
+
+AduColumnarChart / AduColumnarSeries 及旧样式键已移除，不再提供兼容类型。旧页面必须按上表迁移，并将 List<double> 转为 ObservableCollection<double>。
+外观统一为实色填充，不再使用旧控件的 0.3 透明填充和描边；StrokeThickness 不参与绘制。
+新模板使用 PART_Header，不再提供 PART_ChartCanvas、PART_HoverTooltip、PART_Legend；自行重写过旧模板的页面需要同步调整。
+将旧属性 ColumnSpacing、SeriesSpacing 分别改为 BarSpacing、GroupSpacing；组间距统一按 BarRatio 和 GroupSpacing 计算，旧页面不保证逐像素一致。
+Demo 仅保留 BarChart 页面，统一展示四种排列和排行榜；控件目录较合并前减少一个条目。
+
+参考：https://ui.shadcn.com/charts/bar

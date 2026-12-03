@@ -204,6 +204,48 @@ foreach (var line in BlueprintEditor.ExecutionLog)
 - 无 UI 调用推荐使用 `BlueprintRunner` 或 `BlueprintEditor.InvokeAsync`，并设置步数、函数深度、事件深度和超时预算。
 - 类蓝图实例使用 `BlueprintClassAsset.CreateInstance()` 创建，每个 `BlueprintInstance` 拥有独立成员状态；可用于验证集合和自定义对象默认值不会在实例间共享。
 
+## 蓝图文档扩展数据
+
+`ExtensionData` 是随蓝图文件保存的共享配置区，供内置功能和 C# 扩展读写。同一份文档的事件图、成员函数图和嵌套函数图共用一份配置。加载两份蓝图时，各自持有独立的数据区。
+
+按所在入口取得配置区：
+
+| 使用位置 | 访问方式 |
+| --- | --- |
+| 持有当前图或资产的宿主、弹窗和节点界面 | `graph.ExtensionData` 或 `asset.ExtensionData` |
+| 节点加载、保存生命周期回调 | `context.Graph.ExtensionData` |
+| 由蓝图执行器运行的节点，包括无界面执行 | `BlueprintExecutionContext.Current?.ExtensionData` |
+
+每个配置块的 Key 由拥有它的组件定义为常量。下面的示例在缺少配置时创建默认值，并在用户确认后提交：
+
+```csharp
+using System.Collections.Generic;
+using AduSkin.Controls.BlueprintEditor.Models;
+
+internal static class ExampleBlueprintSettings
+{
+    internal const string Key = "ExampleExtension.Settings";
+
+    internal static Dictionary<string, string> ReadDraft(BlueprintGraph graph) =>
+        graph.ExtensionData.TryGet<Dictionary<string, string>>(Key, out var saved) && saved != null
+            ? saved
+            : new Dictionary<string, string> { ["Mode"] = "Default" };
+
+    internal static void Apply(BlueprintGraph graph, Dictionary<string, string> draft) =>
+        graph.ExtensionData.Set(Key, draft);
+
+    internal static bool Reset(BlueprintGraph graph) =>
+        graph.ExtensionData.Remove(Key);
+}
+```
+
+- `Contains` 检查配置块是否存在。`TryGet<T>` 在 Key 缺失时返回 `false`，找到时使用调用方指定的类型反序列化。扩展应处理读取异常，并在有版本要求时检查 DTO 的 `Version`。发布后的 Key 字符串应保持稳定。
+- 读取返回独立副本。编辑草稿期间可以取消，提交时调用 `Set<T>`。`Set<T>` 和 `Remove` 在实际修改后触发 `PropertyChanged`，其中 `PropertyName` 是变更的 Key。编辑器据此更新未保存状态，下拉框等界面也可按 Key 订阅刷新。
+- 配置在保存蓝图文件时写入 `.abp`。当前格式用字典保存配置块，每个值是独立的 JSON 字符串。没有该字段的旧蓝图按空配置加载。蓝图序列化器保留其他组件的数据块，组件读取时再提供具体类型。
+- 纯数据节点若依赖文档配置，应重写 `CanCacheResult => false`，避免可选的跨执行结果缓存复用旧值。
+
+**BlueprintHttp 示例。** 接口目录使用扩展内部的 `ApiCatalogKey` 常量，持久化标识为 `BlueprintHttp.ApiCatalog`。「选择 API 接口」节点各自保存所选接口 ID，Host、分组、路径和描述集中保存在当前蓝图的配置块。点击「接口管理」里的「保存」会应用修改并刷新当前蓝图中的选择列表，再保存蓝图文件即可持久化。
+
 ## 自动布局
 
 顶部工具栏的“自动布局”按钮将当前图表从左向右整理，并缩放显示全部节点。多选节点后，可在右键菜单中选择“布局所选节点”；其他节点保持不动。
