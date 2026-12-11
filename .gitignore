@@ -3,3 +3,16 @@
 ################################################################################
 
 /.vs
+/Design.Example/.vs/Design.Example.slnx/FileContentIndex
+/Design.Example/Design.Example/obj
+/Design.Example/.vs/Design.Example.slnx
+/Design.Example/Device.Studio/bin/Debug/net11.0-windows
+/Design.Example/Device.Studio/obj
+/Design.Example/Industrial.Monitor/bin/Debug/net11.0-windows
+/Design.Example/Industrial.Monitor/obj
+/Design.Example/Vision.Inspection/bin/Debug/net11.0-windows
+/Design.Example/Vision.Inspection/obj
+/Design.Example/.vs/ProjectEvaluation
+/Design.Example/Device.Studio/docs/previews
+/Design.Example/Industrial.Monitor/docs/previews
+/Design.Example/Vision.Inspection/docs/previews
