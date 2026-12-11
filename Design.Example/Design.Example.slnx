@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Device.Studio/Device.Studio.csproj" />
+  <Project Path="Industrial.Monitor/Industrial.Monitor.csproj" />
+  <Project Path="Vision.Inspection/Vision.Inspection.csproj" />
+</Solution>

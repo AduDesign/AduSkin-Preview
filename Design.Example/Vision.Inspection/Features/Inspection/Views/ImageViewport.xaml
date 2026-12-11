@@ -1,0 +1,24 @@
+<UserControl x:Class="VisionInspection.Features.Inspection.Views.ImageViewport" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:AduSkin="clr-namespace:AduSkin.Controls;assembly=AduSkin" xmlns:AduAttach="clr-namespace:AduSkin.AdditionalAttributes;assembly=AduSkin">
+    <Border CornerRadius="0" ClipToBounds="True">
+        <Grid ClipToBounds="True" Background="#171D26">
+            <Grid RenderTransformOrigin="0.5,0.5">
+                <Grid.RenderTransform>
+                    <ScaleTransform ScaleX="{Binding Zoom}" ScaleY="{Binding Zoom}"/>
+                </Grid.RenderTransform>
+                <Viewbox>
+                    <Grid Width="760" Height="480">
+                        <Image Source="{Binding Image}"/>
+                        <Canvas Visibility="{Binding Overlay, Converter={StaticResource BoolVisibility}}">
+                            <Rectangle Canvas.Left="172" Canvas.Top="32" Width="416" Height="416" Stroke="#67C9A4" StrokeDashArray="6 4" StrokeThickness="2"/>
+                        </Canvas>
+                        <Canvas Visibility="{Binding DefectVisibility}">
+                            <Rectangle Canvas.Left="472" Canvas.Top="108" Width="65" Height="88" Stroke="#FFB459" StrokeThickness="2"/>
+                            <TextBlock Canvas.Left="475" Canvas.Top="80" Text="D01 / 表面划伤" Foreground="#FFCE8C" FontSize="16"/>
+                        </Canvas>
+                    </Grid>
+                </Viewbox>
+            </Grid>
+            <TextBlock Text="合成工件图像 / 单帧复核" VerticalAlignment="Bottom" Margin="16" Foreground="#A5B1BF" FontSize="12"/>
+        </Grid>
+    </Border>
+</UserControl>

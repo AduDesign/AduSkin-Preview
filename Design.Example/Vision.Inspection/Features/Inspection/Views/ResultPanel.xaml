@@ -1,0 +1,32 @@
+<UserControl x:Class="VisionInspection.Features.Inspection.Views.ResultPanel" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:AduSkin="clr-namespace:AduSkin.Controls;assembly=AduSkin" xmlns:AduAttach="clr-namespace:AduSkin.AdditionalAttributes;assembly=AduSkin">
+    <Border Style="{StaticResource Panel}" Padding="20">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <StackPanel >
+                <TextBlock Text="当前工件判定" Style="{StaticResource Muted}"/>
+                <TextBlock Text="{Binding Result}" Style="{StaticResource Verdict}" FontSize="28" FontWeight="SemiBold" Margin="0,8,0,12"/>
+                <TextBlock Text="{Binding Selected.Reason}" TextWrapping="Wrap"/>
+                <Border Height="1" Background="{DynamicResource SeparatorBrush}" Margin="0,18"/>
+                <TextBlock Text="检测项目 / 阈值" Style="{StaticResource Heading}"/>
+                <TextBlock Text="{Binding Measurements}" FontSize="13" LineHeight="30" TextWrapping="Wrap"/>
+            </StackPanel>
+            <StackPanel Grid.Row="1" Margin="0,24,0,0">
+                <TextBlock Text="检测配方" Style="{StaticResource Heading}"/>
+                <TextBlock Text="A17-R03 / 轴承表面检测" Style="{StaticResource Muted}"/>
+                <TextBlock Text="01  工件定位              3.2 ms" Margin="0,12,0,10"/>
+                <TextBlock Text="02  尺寸测量              5.1 ms" Margin="0,0,0,10"/>
+                <TextBlock Text="03  表面缺陷              9.8 ms" Margin="0,0,0,10"/>
+                <TextBlock Text="处理总耗时 18.1 ms / 合成样本" Style="{StaticResource Muted}"/>
+            </StackPanel>
+            <StackPanel Grid.Row="2">
+                <AduSkin:AduCheckBox Content="显示 ROI 与缺陷标注" IsChecked="{Binding Overlay}" Margin="0,0,0,16" FontSize="13"/>
+                <TextBlock Text="画面缩放 / 0.6× – 2.0×" Style="{StaticResource Muted}"/>
+                <AduSkin:AduSlider Minimum="0.6" Maximum="2" Value="{Binding Zoom}" Margin="0,12,0,0"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

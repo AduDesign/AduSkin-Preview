@@ -1,0 +1,11 @@
+<Application x:Class="DeviceStudio.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:AduSkin="clr-namespace:AduSkin.Controls;assembly=AduSkin" xmlns:AduAttach="clr-namespace:AduSkin.AdditionalAttributes;assembly=AduSkin" xmlns:AduTheme="clr-namespace:AduSkin;assembly=AduSkin" StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <AduTheme:AduSkinTheme ThemeType="Light"/>
+                <ResourceDictionary Source="Resources/Design.xaml"/>
+                <ResourceDictionary Source="Resources/Light.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

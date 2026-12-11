@@ -1,0 +1,58 @@
+<AduSkin:AduWindow x:Class="DeviceStudio.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:AduSkin="clr-namespace:AduSkin.Controls;assembly=AduSkin" xmlns:AduAttach="clr-namespace:AduSkin.AdditionalAttributes;assembly=AduSkin" xmlns:parts="clr-namespace:DeviceStudio.Features.Configuration.Views" Title="相机配置与诊断" Width="1540" Height="1000" MinWidth="1180" MinHeight="850" Background="{DynamicResource Workspace.Background}" Foreground="{DynamicResource NormalForeground}" FontFamily="Microsoft YaHei UI" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="28"/>
+        </Grid.RowDefinitions>
+        <Border Background="{DynamicResource Workspace.Chrome}" BorderBrush="{DynamicResource Workspace.Line}" BorderThickness="0,0,0,1" Padding="20,12">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <TextBlock Text="本地模拟" VerticalAlignment="Center" Style="{StaticResource Muted}" Margin="0,0,18,0"/>
+                    <AduSkin:AduButton Content="切换明暗" Click="ToggleTheme"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="相机配置与诊断" FontSize="20" FontWeight="SemiBold" Margin="0,0,24,0"/>
+                    <TextBlock Text="设备调试 / GIGE VISION" Style="{StaticResource Muted}" VerticalAlignment="Center"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <Border Grid.Row="1" Background="{DynamicResource Workspace.Surface}" Padding="20,9" BorderBrush="{DynamicResource Workspace.Line}" BorderThickness="0,0,0,1">
+            <DockPanel>
+                <AduSkin:AduButton DockPanel.Dock="Right" Content="{Binding ConnectLabel}" Command="{Binding Connect}"/>
+                <TextBlock DockPanel.Dock="Right" Text="{Binding Connection}" VerticalAlignment="Center" Margin="0,0,16,0"/>
+                <TextBlock Text="{Binding SelectedDevice.Name}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            </DockPanel>
+        </Border>
+        <Grid Grid.Row="2" Margin="16,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="235"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="350"/>
+                </Grid.ColumnDefinitions>
+                <parts:DeviceExplorer Margin="0,0,12,0"/>
+                <Grid Grid.Column="1" Margin="0,0,12,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="140"/>
+                    </Grid.RowDefinitions>
+                    <parts:ParameterEditor />
+                    <parts:DeviceReadback Grid.Row="1" Margin="0,12,0,0"/>
+                </Grid>
+                <Grid Grid.Column="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="245"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <parts:CapturePreview />
+                    <parts:CommunicationLog Grid.Row="1" Margin="0,12,0,0"/>
+                </Grid>
+            </Grid>
+        </Grid>
+        <Border Grid.Row="3" Background="{DynamicResource Workspace.Chrome}" Padding="16,5">
+            <TextBlock Text="本地模拟 · 无真实设备指令 · AduSkin 当前源码程序集" Style="{StaticResource Muted}" FontSize="11"/>
+        </Border>
+    </Grid>
+</AduSkin:AduWindow>

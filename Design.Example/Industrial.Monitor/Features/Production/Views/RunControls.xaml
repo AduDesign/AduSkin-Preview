@@ -1,0 +1,16 @@
+<UserControl x:Class="IndustrialMonitor.Features.Production.Views.RunControls" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:AduSkin="clr-namespace:AduSkin.Controls;assembly=AduSkin" xmlns:AduAttach="clr-namespace:AduSkin.AdditionalAttributes;assembly=AduSkin">
+    <Border Style="{StaticResource Panel}" Padding="20">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel>
+            <TextBlock Text="产线运行状态" Style="{StaticResource Muted}"/>
+            <TextBlock Text="{Binding RunLabel}" FontSize="30" FontWeight="SemiBold" Margin="0,8,0,16"/>
+            <TextBlock Text="工单完成进度" Margin="0,0,0,6"/>
+            <AduSkin:AduProgressBar Minimum="0" Maximum="100" Value="{Binding Progress, Mode=OneWay}" ProgressBarHeight="6" Hint="" Background="{DynamicResource PrimaryBrush}" AduAttach:HeaderAttach.Visible="Collapsed"/>
+            <TextBlock Text="{Binding Progress, StringFormat={}{0:F1}%}" Margin="0,6,0,18"/>
+            <StackPanel Orientation="Horizontal">
+                <AduSkin:AduButton Content="启动" Command="{Binding Start}" Style="{StaticResource MainAction}"/>
+                <AduSkin:AduButton Content="暂停" Command="{Binding Pause}" />
+            </StackPanel>
+            <TextBlock Text="生产约束" FontWeight="SemiBold" Margin="0,22,0,8"/>
+            <TextBlock Text="安全回路就绪 / 门禁闭合&#10;MES 已同步 / 配方 A17-R03&#10;启动后每 2 秒更新模拟产量" Style="{StaticResource Muted}"/>
+            </StackPanel></ScrollViewer></Border>
+    </UserControl>

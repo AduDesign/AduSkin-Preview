@@ -1,0 +1,23 @@
+<UserControl x:Class="DeviceStudio.Features.Configuration.Views.DeviceExplorer" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:AduSkin="clr-namespace:AduSkin.Controls;assembly=AduSkin" xmlns:AduAttach="clr-namespace:AduSkin.AdditionalAttributes;assembly=AduSkin">
+    <Border Background="{DynamicResource Workspace.Chrome}" BorderBrush="{DynamicResource Workspace.Line}" BorderThickness="0,0,1,0" Padding="14">
+        <StackPanel >
+            <TextBlock Text="设备资源" Style="{StaticResource Heading}"/>
+            <TextBlock Text="GigE Vision / 本地模拟" Style="{StaticResource Muted}"/>
+            <AduSkin:AduListBox ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice}" Margin="0,18,0,24" HorizontalContentAlignment="Stretch">
+                <AduSkin:AduListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="6,10">
+                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                            <TextBlock Text="{Binding Address}" FontSize="12" Style="{StaticResource Muted}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </AduSkin:AduListBox.ItemTemplate>
+            </AduSkin:AduListBox>
+            <TextBlock Text="设备身份" Style="{StaticResource Heading}"/>
+            <TextBlock Text="{Binding SelectedDevice.Serial}" FontSize="13" Margin="0,0,0,8"/>
+            <TextBlock Text="型号 MV-CA050&#10;2448 × 2048 / Mono8&#10;固件 v2.8.1" Style="{StaticResource Muted}"/>
+                <TextBlock Text="链路诊断" FontWeight="SemiBold" Margin="0,26,0,10"/>
+                <TextBlock Text="1000 Mbps / MTU 1500&#10;心跳 1000 ms&#10;丢包 0 / 重传 0" Style="{StaticResource Muted}"/>
+                </StackPanel>
+            </Border>
+        </UserControl>

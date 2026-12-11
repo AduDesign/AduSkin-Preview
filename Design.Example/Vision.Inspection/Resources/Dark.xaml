@@ -1,0 +1,10 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:AduSkin="clr-namespace:AduSkin.Controls;assembly=AduSkin" xmlns:AduAttach="clr-namespace:AduSkin.AdditionalAttributes;assembly=AduSkin">
+    <SolidColorBrush x:Key="Workspace.Background" Color="#181C20"/>
+    <SolidColorBrush x:Key="Workspace.Surface" Color="#23292F"/>
+    <SolidColorBrush x:Key="Workspace.Chrome" Color="#2D353D"/>
+    <SolidColorBrush x:Key="Workspace.Text" Color="#E5EAEE"/>
+    <SolidColorBrush x:Key="Workspace.Muted" Color="#ADB7C0"/>
+    <SolidColorBrush x:Key="Workspace.Line" Color="#424D57"/>
+    <SolidColorBrush x:Key="Workspace.Accent" Color="#626C76"/>
+    <SolidColorBrush x:Key="Workspace.Warning" Color="#F0BB73"/>
+</ResourceDictionary>

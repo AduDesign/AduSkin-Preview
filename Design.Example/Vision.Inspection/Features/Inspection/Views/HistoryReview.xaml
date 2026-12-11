@@ -1,0 +1,60 @@
+<UserControl x:Class="VisionInspection.Features.Inspection.Views.HistoryReview" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:AduSkin="clr-namespace:AduSkin.Controls;assembly=AduSkin" xmlns:AduAttach="clr-namespace:AduSkin.AdditionalAttributes;assembly=AduSkin">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <DockPanel Margin="0,0,0,8">
+            <StackPanel DockPanel.Dock="Right">
+                <AduSkin:AduComboBox ItemsSource="{Binding Filters}" SelectedItem="{Binding Filter}" Height="34" Width="140" Margin="0,0,12,0"/>
+            </StackPanel>
+            <TextBlock Text="检测记录 / 选择一行冻结并复核" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        </DockPanel>
+        <Grid Grid.Row="1">
+            <AduSkin:AduDataGrid Foreground="{DynamicResource NormalForeground}" ItemsSource="{Binding HistoryView}" SelectedItem="{Binding Selected}" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" HeadersVisibility="Column" RowHeight="34" BorderThickness="0" FontSize="12">
+                <AduSkin:AduDataGrid.Columns>
+                    <AduSkin:AduDataGridTextColumn Header="工件编号" Binding="{Binding Name}" Width="135">
+                        <AduSkin:AduDataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{DynamicResource NormalForeground}"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                <Setter Property="ToolTip" Value="{Binding RelativeSource={RelativeSource Self}, Path=Text}"/>
+                            </Style>
+                        </AduSkin:AduDataGridTextColumn.ElementStyle>
+                    </AduSkin:AduDataGridTextColumn>
+                    <AduSkin:AduDataGridTextColumn Header="采集时间" Binding="{Binding Time}" Width="120">
+                        <AduSkin:AduDataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{DynamicResource NormalForeground}"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                <Setter Property="ToolTip" Value="{Binding RelativeSource={RelativeSource Self}, Path=Text}"/>
+                            </Style>
+                        </AduSkin:AduDataGridTextColumn.ElementStyle>
+                    </AduSkin:AduDataGridTextColumn>
+                    <AduSkin:AduDataGridTextColumn Header="判定" Binding="{Binding Verdict}" Width="110">
+                        <AduSkin:AduDataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{DynamicResource NormalForeground}"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                <Setter Property="ToolTip" Value="{Binding RelativeSource={RelativeSource Self}, Path=Text}"/>
+                            </Style>
+                        </AduSkin:AduDataGridTextColumn.ElementStyle>
+                    </AduSkin:AduDataGridTextColumn>
+                    <AduSkin:AduDataGridTextColumn Header="检测说明" Binding="{Binding Reason}" Width="*">
+                        <AduSkin:AduDataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{DynamicResource NormalForeground}"/>
+                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                <Setter Property="ToolTip" Value="{Binding RelativeSource={RelativeSource Self}, Path=Text}"/>
+                            </Style>
+                        </AduSkin:AduDataGridTextColumn.ElementStyle>
+                    </AduSkin:AduDataGridTextColumn>
+                </AduSkin:AduDataGrid.Columns>
+            </AduSkin:AduDataGrid>
+        </Grid>
+    </Grid>
+</UserControl>

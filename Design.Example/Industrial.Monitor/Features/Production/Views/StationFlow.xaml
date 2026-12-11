@@ -1,0 +1,29 @@
+<UserControl x:Class="IndustrialMonitor.Features.Production.Views.StationFlow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:AduSkin="clr-namespace:AduSkin.Controls;assembly=AduSkin">
+ <Border Style="{StaticResource Panel}" Padding="18">
+  <Grid>
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <DockPanel Margin="0,0,0,12"><TextBlock DockPanel.Dock="Right" Text="PLC 在线 / 心跳 24 ms" Style="{StaticResource Muted}"/><TextBlock Text="工位运行总览" FontSize="16" FontWeight="SemiBold"/></DockPanel>
+   <AduSkin:AduListBox Grid.Row="1" ItemsSource="{Binding Stations}" SelectedItem="{Binding SelectedStation}" HorizontalContentAlignment="Stretch" BorderThickness="0">
+    <AduSkin:AduListBox.ItemTemplate>
+     <DataTemplate>
+      <Border BorderBrush="{DynamicResource Workspace.Line}" BorderThickness="0,0,0,1" Padding="8,12">
+       <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="45"/><ColumnDefinition Width="*"/><ColumnDefinition Width="65"/><ColumnDefinition Width="90"/><ColumnDefinition Width="65"/></Grid.ColumnDefinitions>
+        <TextBlock Text="{Binding Number}" FontSize="20" Foreground="{DynamicResource Workspace.Muted}"/>
+        <TextBlock Grid.Column="1" Text="{Binding Name}" VerticalAlignment="Center" FontWeight="SemiBold"/>
+        <TextBlock Grid.Column="2" Text="{Binding Cycle}" VerticalAlignment="Center"/>
+        <TextBlock Grid.Column="3" Text="{Binding Output}" VerticalAlignment="Center"/>
+        <TextBlock Grid.Column="4" Text="{Binding Status}" VerticalAlignment="Center"><TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers><DataTrigger Binding="{Binding Status}" Value="注意"><Setter Property="Foreground" Value="{DynamicResource Workspace.Warning}"/><Setter Property="FontWeight" Value="SemiBold"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock>
+       </Grid>
+      </Border>
+     </DataTemplate>
+    </AduSkin:AduListBox.ItemTemplate>
+   </AduSkin:AduListBox>
+   <Border Grid.Row="2" Padding="10,10,10,0" BorderBrush="{DynamicResource Workspace.Line}" BorderThickness="0,1,0,0">
+    <StackPanel><TextBlock Text="{Binding SelectedStation.Name}" FontWeight="SemiBold" Margin="0,0,0,6"/><TextBlock Text="{Binding SelectedStation.Detail}" TextWrapping="Wrap"/></StackPanel>
+   </Border>
+  </Grid>
+ </Border>
+</UserControl>

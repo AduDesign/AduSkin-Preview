@@ -1,0 +1,19 @@
+<UserControl x:Class="DeviceStudio.Features.Configuration.Views.CapturePreview" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:AduSkin="clr-namespace:AduSkin.Controls;assembly=AduSkin" xmlns:AduAttach="clr-namespace:AduSkin.AdditionalAttributes;assembly=AduSkin">
+    <Border Style="{StaticResource Panel}" Padding="14">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <DockPanel Margin="0,0,0,10">
+                <StackPanel DockPanel.Dock="Right">
+                    <AduSkin:AduButton Content="模拟采集" Command="{Binding TestCapture}" />
+                </StackPanel>
+                <TextBlock Text="画面预览" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            </DockPanel>
+            <Border Grid.Row="1" Background="#171D26" CornerRadius="6">
+                <Image Source="{Binding Image}" Stretch="Uniform"/>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>
