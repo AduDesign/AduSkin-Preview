@@ -1,0 +1,83 @@
+# AduSkin
+
+版本：2.0.5
+
+更新周期：2026-11-10 ~ 2026-12-13
+
+## 更新概览
+
+本次新增锚点导航，支持运行时切换主题主色和绑定自定义色板。条形图与柱状图合并为同一控件，折线图更名，多种图表增加加载动画。数据表格改用 WPF 原生选择机制，蓝图编辑器支持删除成员变量和保存扩展数据。
+
+## 详细更新
+
+### 锚点导航（AduAnchorNavigation）
+
+- 使用 `AduAnchorSection` 将长页面划分为多个章节。点击导航项可跳转到对应章节，滚动内容时同步更新当前选中项。
+- 可绑定 `SelectedIndex` 或调用 `ScrollToSection(index)` 定位章节。支持调整导航栏宽度、滚动偏移量，并自定义导航项模板和容器样式。
+
+### 主题与资源
+
+- 新增 `AduSkinTheme.SetPrimaryColor`，支持运行时应用主色。
+- 提取颜色和画刷资源键，完善 `ColorToken`，方便通过统一标识访问主题资源。
+- 调整浅色主题、透明度资源与分隔条表现，更新应用图标并在 NuGet 包中嵌入图标。
+
+### 颜色选择器（AduColorPicker / AduColorPickerButton）
+
+- 新增 `AduColorPickerMode` 和 `SelectionModes`，支持手动选色、内置预设、绑定预设及其组合；每种选色方式独立显示为 Tab。
+- 新增 `BoundPresetColors`，允许业务提供预设色板；可观察集合的增删会刷新颜色列表。
+- 共用颜色预览、HEX / ARGB 显示与复制区域，改善取色交互和弹出面板布局。
+- 新增 `IsAlphaEnabled`，关闭时隐藏透明度滑条，并将各选色入口的 Alpha 固定为 255；按钮同步向弹出选择器传递设置。
+- 补充选色模式的多语言文案。
+
+### 数据表格（AduDataGrid）
+
+- 行头与全选恢复使用 WPF 原生行选择状态和 `DataGrid.SelectAllCommand`，支持 Ctrl / Shift 多选。
+- 左上角全选按钮在单选模式下禁用；重复点击仍执行全选，不作为反选开关。业务布尔值列的复选框保留原有作用。
+- 移除 `IsMultiselectEnabled`、`CanSelectAllRows`，并将模板部件由 `PART_SelectAllCheckBox` 调整为 `PART_SelectAllButton`。
+- 优化列表加载和冻结列阴影刷新，仅监听相关冻结列属性，减少列变更与布局期间的重复计算。
+- 同步调整列头附加属性、冻结列宽度计算。
+
+### 新手引导（AduGuide）
+
+- 完善目标定位、步骤切换和弹出内容布局，增加 `CurrentStepNumber` 供界面显示当前步骤序号。
+- 改善弹出面板在目标四周的定位及窗口边界适配。
+- 完善焦点、键盘操作、自动推进和卸载清理，调整引导期间窗口尺寸控制与目标显示处理。
+- `GuideStep.ShowSkipButton` 默认改为 `false`，退出按钮文案调整为“退出引导”；需要允许退出时应显式配置。
+
+### 图表
+
+- `AduBarChart` 通过 `Orientation` 切换横向条形图和纵向柱状图，通过 `IsStacked` 切换分组与堆叠，支持正负数分别堆叠。
+- 使用 `Labels` 设置分类名称，使用 `ValueAxisMaxValue` 和 `ValueAxisTickCount` 设置数值轴上限和刻度数量。可分别调整柱间距、组间距、轴线和网格样式。
+- 为条形图、折线图和雷达图增加加载动画。条形图缓存绘制所需的文字，减少重复排版。
+- 调整饼图外部标签的间距和引导线布局，减少相邻标签重叠。
+
+### 贡献图、轮播及其他控件
+
+- `AduContribution` 根据单元格、周数、标签和图例计算所需尺寸，改善测量、留白和标签布局。
+- `AduCarousel3D` 优化拖拽、惯性和滚轮动画的帧更新与时间计算，并处理鼠标捕获丢失后的拖拽结束。
+- `AduTreeComboBox` 新增 `CanSelectNode`，可限制允许选中的节点，双击选择也遵循该判断。
+- `AduExpander` 调整四个展开方向的标题布局和箭头状态，完善悬停、按下和禁用时的视觉反馈。
+- `AduMarkDownViewer` 通过 `Padding` 控制内容内边距，取消文档默认页边距。
+- 调整时钟指针绘制，以及树视图、目录选择对话框和分隔条的样式。
+
+### 蓝图编辑器（BlueprintEditor）
+
+- 支持删除成员变量，加入对应撤销命令并补充多语言文案。
+- 新增 `BlueprintExtensionData`，以独立 JSON 配置块保存扩展数据，提供 `Contains`、`TryGet`、`Set`、`Remove` 等操作。
+- 将扩展数据接入图模型、资产、文档序列化及变更跟踪，供接口目录等扩展保存配置。
+- 同步调整函数节点、执行上下文与执行器，支持扩展配置在蓝图执行中的使用。
+
+### 扩展工具与任务
+
+- 将消息、修改记录及撤销重做工具从 `Utility` 整理至 `Extendeds`。Messenger 使用弱引用跟踪接收者，并在取消订阅时停用对应回调。
+- 新增 `CompositeLoopTaskBase`，可注册多个具有独立执行间隔的同步动作，在统一轮询中按各自周期执行。
+- 组合任务提供取消、停止条件、重入保护和异常事件，补充 `CompositeLoopTaskExceptionEventArgs` 。
+
+## 升级注意事项
+
+1. 消息工具改用 `AduSkin.Extendeds.Messages`；修改记录改用 `AduSkin.Extendeds.Modifys`；`UndoRedoManager` 改用 `AduSkin.Extendeds.UndoRedo`。请同步更新 using 和 XAML 命名空间。
+2. DataGrid 多选请使用 `SelectionMode` / `SelectionUnit` 等原生属性；删除对 `IsMultiselectEnabled`、`CanSelectAllRows` 的引用。自定义模板需核对全选部件名称与命令。
+3. 引导步骤默认不再显示退出按钮，如有退出需求，请显式设置 `ShowSkipButton = true`。
+4. 将 `AduColumnarChart` 和 `AduColumnarSeries` 替换为 `AduBarChart` 和 `AduBarSeries`，设置 `Orientation="Vertical"`，并更新分类标签、数值轴绑定和自定义模板。
+5. `AduTrendChart` 已更名为 `AduLineChart`，请同步修改 XAML、样式目标类型和 C# 引用。`AduLargeDataLineChart` 已移除，使用该控件的应用需另行选择替代方案。
+6. `IsShowAlpha` 控制透明度滑条的显示。需要禁止透明颜色时，请设置 `IsAlphaEnabled = false`。

@@ -137,13 +137,11 @@ rg -n '^## ' references/controls-index.md
 | CandlestickChart（K线） | [说明](controls/CandlestickChart.um) | — | — |
 | Contribution（贡献热力图） | [说明](controls/Contribution.um) | [XAML](controls/Contribution.Xaml.um) | [VM](controls/Contribution.VM.um) |
 | DefectMap（缺陷图） | — | [XAML](controls/DefectMap.Xaml.um) | [VM](controls/DefectMap.VM.um) |
-| LargeDataLineChart（大数据折线） | — | [XAML](controls/LargeDataLineChart.Xaml.um) | [VM](controls/LargeDataLineChart.VM.um) |
 | LineChart（折线图） | [说明](controls/LineChart.um) | [XAML](controls/LineChart.Xaml.um) | [VM](controls/LineChart.VM.um) |
 | PieChart（饼图） | [说明](controls/PieChart.um) | [XAML](controls/PieChart.Xaml.um) | [VM](controls/PieChart.VM.um) |
 | RadarChart（雷达图） | [说明](controls/RadarChart.um) | [XAML](controls/RadarChart.Xaml.um) | [VM](controls/RadarChart.VM.um) |
 | SpatialView | [说明](controls/SpatialView.um) | [XAML](controls/SpatialView.Xaml.um) | [VM](controls/SpatialView.VM.um) |
 | Spectrum | [说明](controls/Spectrum.um) | — | — |
-| TrendChart（趋势图） | [说明](controls/TrendChart.um) | — | — |
 
 ## 流程与蓝图
 

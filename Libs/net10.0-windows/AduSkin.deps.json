@@ -6,7 +6,7 @@
   "compilationOptions": {},
   "targets": {
     ".NETCoreApp,Version=v10.0": {
-      "AduSkin/2.0.3": {
+      "AduSkin/2.0.5": {
         "runtime": {
           "AduSkin.dll": {}
         }
@@ -14,7 +14,7 @@
     }
   },
   "libraries": {
-    "AduSkin/2.0.3": {
+    "AduSkin/2.0.5": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

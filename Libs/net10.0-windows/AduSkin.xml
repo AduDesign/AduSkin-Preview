@@ -320,6 +320,20 @@
             基于引用的相等性比较器
             </summary>
         </member>
+        <member name="F:AduSkin.AdditionalAttributes.DataGridHeaderAttach.HeaderBorderBrushProperty">
+            <summary>
+            将表格边框颜色传给列头。
+            </summary>
+        </member>
+        <member name="F:AduSkin.AdditionalAttributes.DataGridHeaderAttach.HasFilterControlsProperty">
+            <summary>Whether headers need filter controls.</summary>
+        </member>
+        <member name="F:AduSkin.AdditionalAttributes.DataGridHeaderAttach.HasBatchEditControlsProperty">
+            <summary>Whether headers need batch edit controls.</summary>
+        </member>
+        <member name="F:AduSkin.AdditionalAttributes.DataGridHeaderAttach.GridLinesVisibilityProperty">
+            <summary>Shares grid line state with header templates without ancestor bindings.</summary>
+        </member>
         <member name="F:AduSkin.AdditionalAttributes.DataGridHeaderAttach.HorizontalContentAlignmentProperty">
             <summary>
             列头内容横向对齐方式。
@@ -654,7 +668,7 @@
             Guide:GuideAttach.StepDescription="点击按钮执行操作"
             Guide:GuideAttach.StepOrder="1"
             Guide:GuideAttach.StepPosition="Bottom"
-            Guide:GuideAttach.StepCanSkip="True"
+            Guide:GuideAttach.StepShowSkipButton="True"
             </example>
         </member>
         <member name="F:AduSkin.AdditionalAttributes.GuideAttach.StepNameProperty">
@@ -699,7 +713,7 @@
         </member>
         <member name="F:AduSkin.AdditionalAttributes.GuideAttach.StepShowSkipButtonProperty">
             <summary>
-            是否显示跳过按钮
+            是否允许退出引导并显示按钮，默认不允许
             </summary>
         </member>
         <member name="F:AduSkin.AdditionalAttributes.GuideAttach.IsGuideTargetProperty">
@@ -720,11 +734,6 @@
         <member name="F:AduSkin.AdditionalAttributes.GuideAttach.CanNextGuideStepPropertyKey">
             <summary>
             内部使用：存储CanNext绑定关联的GuideStep
-            </summary>
-        </member>
-        <member name="M:AduSkin.AdditionalAttributes.GuideAttach.SetupStepCanNextListener(System.Windows.FrameworkElement,AduSkin.Controls.GuideStep)">
-            <summary>
-            为元素的StepCanNext属性设置监听器，当值变化时同步到GuideStep
             </summary>
         </member>
         <member name="M:AduSkin.AdditionalAttributes.GuideAttach.OnStepCanNextChanged(System.Windows.DependencyObject,System.Windows.DependencyPropertyChangedEventArgs)">
@@ -1505,7 +1514,9 @@
             <summary>宿主显式注册的蓝图资产目录；读取无锁，适合运行时高频调用。</summary>
         </member>
         <member name="T:AduSkin.Controls.BlueprintEditor.Assets.BlueprintFunctionAsset">
-            <summary>无实例状态、可直接调用的一张函数蓝图。</summary>
+            <summary>
+            无实例状态、可直接调用的一张函数蓝图。
+            </summary>
         </member>
         <member name="P:AduSkin.Controls.BlueprintEditor.Assets.BlueprintFunctionAsset.SignatureKey">
             <summary>完整签名快照用于检测调用节点是否过期；函数 ID 才是调用身份。</summary>
@@ -1660,17 +1671,32 @@
             是否为输出参数（out/ref）
             </summary>
         </member>
+        <member name="T:AduSkin.Controls.BlueprintEditor.BlueprintConnectionStyle">
+            <summary>蓝图连接线的视觉路由方式；只影响编辑器显示，不改变图表数据。</summary>
+        </member>
         <member name="T:AduSkin.Controls.BlueprintEditor.BlueprintEditing">
             <summary>沿控件树共享文档编辑锁；操作提交处仍需检查，不能仅依赖按钮禁用。</summary>
         </member>
+        <member name="M:AduSkin.Controls.BlueprintEditor.BlueprintEditor.RestoreDocument(AduSkin.Controls.BlueprintEditor.Models.BlueprintGraph,AduSkin.Controls.BlueprintEditor.Assets.BlueprintAsset)">
+            <summary>
+            在同一控件恢复宿主保存的文档对象，保留各文档的事务撤销历史。
+            </summary>
+        </member>
         <member name="M:AduSkin.Controls.BlueprintEditor.BlueprintEditor.LoadFromJsonAsync(System.String,System.Threading.CancellationToken,AduSkin.Controls.BlueprintEditor.Serialization.BlueprintLoadOptions)">
-            <summary>后台解析 JSON，节点及自定义类型在控件线程恢复。后发请求取代先发请求。</summary>
+            <summary>
+            后台解析 JSON，节点及自定义类型在控件线程恢复。后发请求取代先发请求。
+            </summary>
         </member>
         <member name="M:AduSkin.Controls.BlueprintEditor.BlueprintEditor.LoadFromFileAsync(System.String,System.Threading.CancellationToken,AduSkin.Controls.BlueprintEditor.Serialization.BlueprintLoadOptions)">
-            <summary>后台读取文件并解析；取消或恢复失败时不替换当前蓝图。</summary>
+            <summary>
+            后台读取文件并解析；取消或恢复失败时不替换当前蓝图。
+            </summary>
         </member>
         <member name="P:AduSkin.Controls.BlueprintEditor.BlueprintEditor.IsNodeReadOnly">
             <summary>文档编辑锁。执行（含暂停、等待取消完成）时强制为 true；不限制宿主对模型的直接修改。</summary>
+        </member>
+        <member name="P:AduSkin.Controls.BlueprintEditor.BlueprintEditor.IsViewLocked">
+            <summary>用户主动锁定画布后进入仅查看状态；不覆盖宿主只读设置和运行时编辑锁。</summary>
         </member>
         <member name="P:AduSkin.Controls.BlueprintEditor.BlueprintEditor.IsExecuting">
             <summary>当前是否存在执行任务。</summary>
@@ -1698,6 +1724,12 @@
         <member name="M:AduSkin.Controls.BlueprintEditor.BlueprintEditor.RequestDiscardUnsavedChanges(AduSkin.Controls.BlueprintEditor.BlueprintUnsavedChangeReason)">
             <summary>在关闭或替换宿主内容前调用；无订阅者时安全地拒绝丢弃修改。</summary>
         </member>
+        <member name="E:AduSkin.Controls.BlueprintEditor.BlueprintEditor.RunRequested">
+            <summary>宿主可接管工具栏的运行请求；设置 Cancel 后由宿主创建受管理的运行。</summary>
+        </member>
+        <member name="M:AduSkin.Controls.BlueprintEditor.BlueprintEditor.ExecuteWithSessionAsync(System.Func{AduSkin.Controls.BlueprintEditor.BlueprintExecutor,System.Threading.CancellationToken,System.Threading.Tasks.Task},System.Threading.CancellationToken)">
+            <summary>使用控件的执行器、监视、调用栈和调试按钮承载宿主管理的执行。</summary>
+        </member>
         <member name="M:AduSkin.Controls.BlueprintEditor.BlueprintEditor.ToggleCollapseSelection">
             <summary>
             只有一个折叠函数被选中时取消折叠，否则把当前选择折叠为函数。
@@ -1714,10 +1746,19 @@
             将同一 UI 帧内的连续输出合并成一次滚动，避免高频日志反复触发布局。
             </summary>
         </member>
+        <member name="M:AduSkin.Controls.BlueprintEditor.BlueprintEditor.AutoLayout(System.Boolean)">
+            <summary>从左向右自动整理当前蓝图或所选节点。</summary>
+        </member>
         <member name="T:AduSkin.Controls.BlueprintEditor.BlueprintEditorOptions">
             <summary>
             蓝图编辑器的视图与交互选项。独立于蓝图资产，便于宿主持久化和多个编辑器共享。
             </summary>
+        </member>
+        <member name="P:AduSkin.Controls.BlueprintEditor.BlueprintEditorOptions.EnableDebugging">
+            <summary>是否显示并启用编辑器内置的断点、监视、调用栈等调试界面。</summary>
+        </member>
+        <member name="P:AduSkin.Controls.BlueprintEditor.BlueprintEditorOptions.IsEditMode">
+            <summary>是否允许修改蓝图结构；关闭后编辑器作为只读查看与执行界面使用。</summary>
         </member>
         <member name="T:AduSkin.Controls.BlueprintEditor.BlueprintExecutor">
             <summary>
@@ -1732,6 +1773,22 @@
         <member name="P:AduSkin.Controls.BlueprintEditor.BlueprintExecutor.LastCompilationResult">
             <summary>
             最近一次运行前的编译结果。
+            </summary>
+        </member>
+        <member name="P:AduSkin.Controls.BlueprintEditor.BlueprintExecutor.NodeCache">
+            <summary>
+            可选的跨运行数据节点缓存。默认为 null；未配置时仅使用执行器内部的单次运行缓存。
+            宿主负责筛选确定性节点、隔离敏感数据并维护失效规则。
+            </summary>
+        </member>
+        <member name="M:AduSkin.Controls.BlueprintEditor.BlueprintExecutor.UpdateNodeHighlight(AduSkin.Controls.BlueprintEditor.Models.BlueprintGraph,System.Nullable{System.Guid})">
+            <summary>
+            为宿主的远程执行图同步当前节点高亮；不执行节点或改变图结构。
+            </summary>
+        </member>
+        <member name="M:AduSkin.Controls.BlueprintEditor.BlueprintExecutor.#ctor(AduSkin.Controls.BlueprintEditor.Models.BlueprintGraph,AduSkin.Controls.BlueprintEditor.Debugging.BlueprintDebugger)">
+            <summary>
+            使用共享调试器创建子执行器；共享调试器由根执行器负责结束。
             </summary>
         </member>
         <member name="M:AduSkin.Controls.BlueprintEditor.BlueprintExecutor.Execute">
@@ -1963,9 +2020,17 @@
             蓝图编译诊断。保留节点和引脚引用，便于编辑器定位问题。
             </summary>
         </member>
+        <member name="T:AduSkin.Controls.BlueprintEditor.ConnectionGeometryBuilder">
+            <summary>以端点为输入生成轻量连接几何；不扫描节点，保证大图刷新成本稳定。</summary>
+        </member>
+        <member name="M:AduSkin.Controls.BlueprintEditor.ConnectionGeometryBuilder.BuildCircuitPoints(System.Windows.Point,System.Windows.Point,System.Double)">
+            <summary>
+            首尾保留自适应水平间距；正向连线采用对称 45° 转折，避免末端短竖线急弯。
+            </summary>
+        </member>
         <member name="T:AduSkin.Controls.BlueprintEditor.ConnectionLine">
             <summary>
-            节点连接线（贝塞尔曲线）
+            节点连接线，支持贝塞尔、直线和正交路由。
             </summary>
         </member>
         <member name="M:AduSkin.Controls.BlueprintEditor.ConnectionLine.HitTestCore(System.Windows.Media.PointHitTestParameters)">
@@ -2428,6 +2493,12 @@
         <member name="T:AduSkin.Controls.BlueprintEditor.Menus.WatchNodeMenuProvider">
             <summary>按节点数据引脚动态生成监视菜单；监视状态查询由编辑器的 Guid 索引提供。</summary>
         </member>
+        <member name="T:AduSkin.Controls.BlueprintEditor.Models.BlueprintExtensionData">
+            <summary>蓝图文档保存的独立 JSON 配置块。</summary>
+        </member>
+        <member name="M:AduSkin.Controls.BlueprintEditor.Models.BlueprintExtensionData.TryGet``1(System.String,``0@)">
+            <summary>返回独立的配置快照。配置类型与内容不兼容时抛出序列化异常。</summary>
+        </member>
         <member name="T:AduSkin.Controls.BlueprintEditor.Models.BlueprintGraph">
             <summary>
             蓝图图表（包含所有节点和连接）
@@ -2448,6 +2519,12 @@
             图表名称
             </summary>
         </member>
+        <member name="P:AduSkin.Controls.BlueprintEditor.Models.BlueprintGraph.ConnectionStyle">
+            <summary>该图表保存的连线绘制方式；编辑器载入图表时会同步到显示选项。</summary>
+        </member>
+        <member name="P:AduSkin.Controls.BlueprintEditor.Models.BlueprintGraph.ConnectionCornerRadius">
+            <summary>圆角连线的转角半径，和连线方式一同随图表持久化。</summary>
+        </member>
         <member name="P:AduSkin.Controls.BlueprintEditor.Models.BlueprintGraph.Nodes">
             <summary>
             节点集合
@@ -2463,6 +2540,9 @@
         </member>
         <member name="M:AduSkin.Controls.BlueprintEditor.Models.BlueprintGraph.InvalidateExecutionPlan">
             <summary>引脚签名等非集合结构变化后，使缓存的执行计划失效。</summary>
+            <summary>
+            通知执行器图结构或引脚签名已经变化。外部节点扩展动态修改引脚后应调用此方法。
+            </summary>
         </member>
         <member name="P:AduSkin.Controls.BlueprintEditor.Models.BlueprintGraph.CommentBoxes">
             <summary>
@@ -2474,7 +2554,7 @@
             撤销/重做管理器
             </summary>
         </member>
-        <member name="M:AduSkin.Controls.BlueprintEditor.Models.BlueprintGraph.UseUndoRedoManager(AduSkin.Utility.Commands.UndoRedoManager)">
+        <member name="M:AduSkin.Controls.BlueprintEditor.Models.BlueprintGraph.UseUndoRedoManager(AduSkin.Extendeds.UndoRedo.UndoRedoManager)">
             <summary>类蓝图的多个图共享资产级事务栈，切换图表后仍保持连续撤销历史。</summary>
         </member>
         <member name="M:AduSkin.Controls.BlueprintEditor.Models.BlueprintGraph.AddNode(AduSkin.Controls.BlueprintEditor.Models.NodeBase)">
@@ -2618,6 +2698,12 @@
         </member>
         <member name="T:AduSkin.Controls.BlueprintEditor.Models.BlueprintPinOrigin">
             <summary>引脚的创建来源。固定引脚不可被通用的动态引脚编辑器改名或删除。</summary>
+        </member>
+        <member name="T:AduSkin.Controls.BlueprintEditor.Models.BlueprintPinEditorKind">
+            <summary>未连接输入引脚的默认值编辑方式。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.BlueprintEditor.Models.BlueprintPinEditorKind.Auto">
+            <summary>根据数据类型自动选择；布尔值使用复选框，枚举使用固定选项，其余使用文本。</summary>
         </member>
         <member name="T:AduSkin.Controls.BlueprintEditor.Models.NodeCategory">
             <summary>
@@ -3030,9 +3116,12 @@
             <param name="inputs">输入参数字典</param>
             <returns>执行结果</returns>
         </member>
+        <member name="P:AduSkin.Controls.BlueprintEditor.Models.NodeBase.CanCacheResult">
+            <summary>依赖当前文档配置的节点应禁用跨执行结果缓存。</summary>
+        </member>
         <member name="M:AduSkin.Controls.BlueprintEditor.Models.NodeBase.UpdatePinPositions">
             <summary>
-            更新引脚位置（触发 PropertyChanged，让 PinControl 重新计算实际位置）
+            请求 PinControl 在下一次布局时重新计算实际位置。
             </summary>
         </member>
         <member name="M:AduSkin.Controls.BlueprintEditor.Models.NodeBase.AddInputPin(System.String,AduSkin.Controls.BlueprintEditor.Models.PinType,System.Type,System.Object)">
@@ -3108,6 +3197,12 @@
             默认值
             </summary>
         </member>
+        <member name="P:AduSkin.Controls.BlueprintEditor.Models.NodePin.EditorKind">
+            <summary>默认值编辑器类型。Auto 会让布尔值使用复选框、枚举使用固定选项。</summary>
+        </member>
+        <member name="P:AduSkin.Controls.BlueprintEditor.Models.NodePin.OptionValues">
+            <summary>选项编辑器的候选文本；EditableOptions 仍允许输入列表之外的内容。</summary>
+        </member>
         <member name="P:AduSkin.Controls.BlueprintEditor.Models.NodePin.IsRequired">
             <summary>未连接且没有可用默认值时是否应产生编译错误。</summary>
         </member>
@@ -3140,6 +3235,9 @@
             引脚颜色（根据数据类型）
             </summary>
         </member>
+        <member name="T:AduSkin.Controls.BlueprintEditor.NodeBackgroundOpacityMaskConverter">
+            <summary>Creates fixed-width fades on the two edges of a node background.</summary>
+        </member>
         <member name="T:AduSkin.Controls.BlueprintEditor.NodeCanvas">
             <summary>
             节点画布控件（支持缩放、平移）
@@ -3150,6 +3248,9 @@
         </member>
         <member name="P:AduSkin.Controls.BlueprintEditor.NodeCanvas.InspectedNode">
             <summary>属性面板当前明确指向的节点，用于拖放收尾与 Delete 键之间的选择时序兜底。</summary>
+        </member>
+        <member name="P:AduSkin.Controls.BlueprintEditor.NodeCanvas.IsLockView">
+            <summary>是否由视图锁定按钮将编辑器切换为仅查看状态。</summary>
         </member>
         <member name="M:AduSkin.Controls.BlueprintEditor.NodeCanvas.IsInputControl(System.Windows.DependencyObject)">
             <summary>
@@ -3372,10 +3473,16 @@
             将画布坐标转换为视口坐标
             </summary>
         </member>
+        <member name="M:AduSkin.Controls.BlueprintEditor.NodeCanvas.AutoLayout(System.Boolean)">
+            <summary>按依赖关系从左向右整理节点及注释组内部；固定区域不动。支持一次撤销。</summary>
+        </member>
         <member name="T:AduSkin.Controls.BlueprintEditor.NodeControl">
             <summary>
             蓝图节点控件（完全参考 Nodify 的 ItemContainer）
             </summary>
+        </member>
+        <member name="P:AduSkin.Controls.BlueprintEditor.NodeControl.ShowContentDetails">
+            <summary>低缩放时允许固定尺寸内容使用轻量模板，选中或执行节点保留完整内容。</summary>
         </member>
         <member name="P:AduSkin.Controls.BlueprintEditor.NodeControl.IsViewportActive">
             <summary>视口外节点保留布局和引脚，只停用昂贵的交互视觉。</summary>
@@ -3648,7 +3755,7 @@
             外部输出连接信息（从折叠组输出到外部的连接）
             </summary>
         </member>
-        <member name="P:AduSkin.Controls.BlueprintEditor.Nodes.FunctionNode.InternalGraph">
+        <member name="F:AduSkin.Controls.BlueprintEditor.Nodes.FunctionNode._internalGraph">
             <summary>
             内部图表（展开时显示）
             </summary>
@@ -3907,6 +4014,17 @@
             重新初始化
             </summary>
         </member>
+        <member name="T:AduSkin.Controls.BlueprintEditor.Nodes.Utility.IBlueprintFileDialogService">
+            <summary>
+            文件选择属于宿主 UI 能力。无界面执行时可通过 BlueprintHostContext.Services 注入替代实现。
+            </summary>
+        </member>
+        <member name="T:AduSkin.Controls.BlueprintEditor.Nodes.Utility.BlueprintFileDialogService">
+            <summary>蓝图编辑器开箱即用的 WPF 文件选择服务。</summary>
+        </member>
+        <member name="P:AduSkin.Controls.BlueprintEditor.Nodes.Utility.SelectFileNode.PresetPaths">
+            <summary>编辑蓝图时预先选择的文件。使用可写属性以参与通用节点序列化。</summary>
+        </member>
         <member name="T:AduSkin.Controls.BlueprintEditor.Nodes.ArrayNode">
             <summary>
             数组节点 - 用于创建和操作数组
@@ -4108,11 +4226,27 @@
             不推断任意对象的反射/JSON 复制规则，也不自动复制服务或 UI 对象。
             </summary>
         </member>
+        <member name="M:AduSkin.Controls.BlueprintEditor.Runtime.BlueprintExecutionContext.ForInstance(AduSkin.Controls.BlueprintEditor.Runtime.BlueprintInvocationRequest,System.Guid,AduSkin.Controls.BlueprintEditor.Runtime.BlueprintInstance,AduSkin.Controls.BlueprintEditor.Debugging.BlueprintDebugger)">
+            <summary>
+            为宿主管理的类资产执行创建独立实例上下文。
+            </summary>
+        </member>
+        <member name="T:AduSkin.Controls.BlueprintEditor.Runtime.IBlueprintExecutionBranchNode">
+            <summary>
+            允许普通或异步节点根据本次执行结果选择后续执行引脚。
+            返回值应为输出执行引脚名称；返回空值时沿用第一个执行输出。
+            </summary>
+        </member>
         <member name="T:AduSkin.Controls.BlueprintEditor.Runtime.BlueprintInstance">
             <summary>类蓝图的一份独立运行时状态；图与执行计划由所有实例共享。</summary>
         </member>
         <member name="T:AduSkin.Controls.BlueprintEditor.Runtime.BlueprintRunner">
             <summary>不依赖编辑器或画布的宿主调用入口。</summary>
+        </member>
+        <member name="T:AduSkin.Controls.BlueprintEditor.Runtime.IBlueprintNodeCache">
+            <summary>
+            由宿主决定可缓存节点及其失效边界；仅用于数据依赖求值。
+            </summary>
         </member>
         <member name="T:AduSkin.Controls.BlueprintEditor.Serialization.BlueprintAssetSerializer">
             <summary>类蓝图和独立函数蓝图的版本化持久化入口。</summary>
@@ -4221,6 +4355,12 @@
         <member name="T:AduSkin.Controls.BlueprintEditor.Types.BlueprintDataTypeRegistry">
             <summary>自定义蓝图数据类型注册表。反射只发生在注册阶段，执行时使用缓存委托。</summary>
         </member>
+        <member name="T:AduSkin.Controls.AduBorderLineType">
+            <summary>边框线条类型。</summary>
+        </member>
+        <member name="P:AduSkin.Controls.AduDashedBorder.LineType">
+            <summary>线条类型，默认使用虚线。</summary>
+        </member>
         <member name="F:AduSkin.Controls.AduSplitButton.DropDownMenuProperty">
             <summary>
             菜单
@@ -4304,20 +4444,17 @@
         <member name="P:AduSkin.Controls.AduCarousel3DItem.Index">
             <summary>轮播项索引</summary>
         </member>
-        <member name="T:AduSkin.Controls.AduColumnarChart">
-            <summary>
-            柱状图控件
-            </summary>
+        <member name="T:AduSkin.Controls.AduBarChart">
+            <summary>统一条形图，支持横向、纵向、分组、堆叠和排行榜。</summary>
         </member>
-        <member name="P:AduSkin.Controls.AduColumnarSeries.Values">
-            <summary>
-            数值集合
-            </summary>
+        <member name="F:AduSkin.Controls.AduBarChart.BarRatioProperty">
+            <summary>每组条形占行高的比例，范围 (0, 1]。</summary>
         </member>
-        <member name="P:AduSkin.Controls.AduColumnarSeries.SeriesColor">
-            <summary>
-            系列颜色，柱状图填充使用此颜色（透明度0.3）
-            </summary>
+        <member name="F:AduSkin.Controls.AduBarChart.BarCornerRadiusProperty">
+            <summary>条形圆角半径，单位为 DIP；0 表示直角。</summary>
+        </member>
+        <member name="T:AduSkin.Controls.AduBarSeries">
+            <summary>横向条形图系列。Values 按索引与 YAxisLabels 对应。</summary>
         </member>
         <member name="T:AduSkin.Controls.AduContribution">
             <summary>
@@ -4739,43 +4876,43 @@
             绘制系列
             </summary>
         </member>
-        <member name="T:AduSkin.Controls.AduTrendChart">
+        <member name="T:AduSkin.Controls.AduLineChart">
             <summary>
             高性能趋势图控件
             支持折线图和贝塞尔曲线，支持多条趋势线和上下限指示线
             </summary>
         </member>
-        <member name="F:AduSkin.Controls.AduTrendChart.SeriesProperty">
+        <member name="F:AduSkin.Controls.AduLineChart.SeriesProperty">
             <summary>
             数据系列集合
             </summary>
         </member>
-        <member name="F:AduSkin.Controls.AduTrendChart.XAxisLabelsProperty">
+        <member name="F:AduSkin.Controls.AduLineChart.XAxisLabelsProperty">
             <summary>
             X 轴自定义文本标签；顺序与第一个可见系列的数据点对应。
             </summary>
         </member>
-        <member name="F:AduSkin.Controls.AduTrendChart.IndicatorLinesProperty">
+        <member name="F:AduSkin.Controls.AduLineChart.IndicatorLinesProperty">
             <summary>
             指示线集合（如上、下限）
             </summary>
         </member>
-        <member name="F:AduSkin.Controls.AduTrendChart.ShowIndicatorLinesProperty">
+        <member name="F:AduSkin.Controls.AduLineChart.ShowIndicatorLinesProperty">
             <summary>
             是否显示指示线
             </summary>
         </member>
-        <member name="F:AduSkin.Controls.AduTrendChart.MaxRenderedPointsProperty">
+        <member name="F:AduSkin.Controls.AduLineChart.MaxRenderedPointsProperty">
             <summary>
             最大渲染点数
             </summary>
         </member>
-        <member name="F:AduSkin.Controls.AduTrendChart.EnableFillProperty">
+        <member name="F:AduSkin.Controls.AduLineChart.EnableFillProperty">
             <summary>
             是否启用填充效果（线条下方半透明填充）
             </summary>
         </member>
-        <member name="M:AduSkin.Controls.AduTrendChart.CreateFreezableBrush(System.Windows.Media.Brush)">
+        <member name="M:AduSkin.Controls.AduLineChart.CreateFreezableBrush(System.Windows.Media.Brush)">
             <summary>
             创建可冻结的 SolidColorBrush（始终返回新实例）
             </summary>
@@ -4833,7 +4970,7 @@
         <member name="T:AduSkin.Controls.AduPieChart">
             <summary>
             高性能饼状图控件
-            参考 AduTrendChart 架构重写，支持标题、图例、鼠标悬浮效果
+            参考 AduLineChart 架构重写，支持标题、图例、鼠标悬浮效果
             </summary>
         </member>
         <member name="F:AduSkin.Controls.AduPieChart.SeriesProperty">
@@ -5314,6 +5451,9 @@
             可缩放模拟时钟控件。
             </summary>
         </member>
+        <member name="P:AduSkin.Controls.AduColorPicker.IsAlphaEnabled">
+            <summary>是否允许透明颜色。关闭时隐藏透明度滑条，并将 Alpha 固定为 255。</summary>
+        </member>
         <member name="T:AduSkin.Controls.AduEditableComboBox">
             <summary>
             默认显示文本，单击或按 Enter/F2 后展开下拉选择器。
@@ -5697,6 +5837,24 @@
             根据逻辑运算符返回连接线颜色的转换器
             </summary>
         </member>
+        <member name="T:AduSkin.Controls.AduSpatialPanel">
+            <summary>在空间视图中承载普通 WPF 内容的平面。Width/Height 为 UI 布局尺寸。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduSpatialPanel.PixelsPerUnitProperty">
+            <summary>每个场景单位对应的 UI DIP 数量，默认 200。</summary>
+        </member>
+        <member name="T:AduSkin.Controls.AduSpatialView">
+            <summary>可通过右键环视的交互空间面板容器。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduSpatialView.UseEdgeLayoutProperty">
+            <summary>按相邻面板边缘排列；关闭后使用原有圆弧定位。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduSpatialView.CameraDistanceProperty">
+            <summary>沿当前观看方向到半径参考点的距离。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduSpatialView.RenderScaleProperty">
+            <summary>面板缓存分辨率倍率，范围 1～4；0 关闭显式缓存以便比较。</summary>
+        </member>
         <member name="T:AduSkin.Controls.AduCornerClip">
             <summary>
             圆角裁剪
@@ -5705,6 +5863,11 @@
         <member name="P:AduSkin.Controls.AduCornerClip.CornerRadius">
             <summary>
             圆角弧度
+            </summary>
+        </member>
+        <member name="P:AduSkin.Controls.AduCornerClip.BorderThickness">
+            <summary>
+            裁剪区域外侧的边框厚度。
             </summary>
         </member>
         <member name="T:AduSkin.Controls.AduCoverFlow">
@@ -5899,6 +6062,9 @@
             <summary>
             粘贴到DataGrid
             </summary> 
+        </member>
+        <member name="T:AduSkin.Controls.AduDataGridColumnHeadersPresenter">
+            <summary>Prepares headers without creating bindings for column defaults.</summary>
         </member>
         <member name="T:AduSkin.Controls.AduTreeDataGrid">
             <summary>
@@ -6459,6 +6625,12 @@
         <member name="P:AduSkin.Controls.DockPane.AutoHideSize">
             <summary>Gets or sets the width used while this pane is expanded from an auto-hide strip.</summary>
         </member>
+        <member name="P:AduSkin.Controls.DockPane.RestoreGroupId">
+            <summary>
+            Identifies auto-hidden panes that originated from the same tab group so
+            they can be merged again regardless of the order in which they are pinned.
+            </summary>
+        </member>
         <member name="T:AduSkin.Controls.DockLayoutSerializer">
             <summary>
             Serializes layout structure and item identifiers. Item content is resolved by the host application.
@@ -6816,7 +6988,7 @@
         </member>
         <member name="P:AduSkin.Controls.GuideStep.ShowSkipButton">
             <summary>
-            是否显示跳过按钮（默认为true）
+            是否允许退出引导并显示按钮（默认为false）
             </summary>
         </member>
         <member name="P:AduSkin.Controls.GuideStep.CanNext">
@@ -7027,6 +7199,155 @@
             Clears all bars.
             </summary>
         </member>
+        <member name="T:AduSkin.Controls.AduIpAddress">
+            <summary>
+            四段式 IPv4 地址输入控件。
+            </summary>
+        </member>
+        <member name="M:AduSkin.Controls.AduIpAddress.#ctor">
+            <summary>创建四段式 IPv4 地址输入控件。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduIpAddress.TextChangedEvent">
+            <summary>有效文本变化时触发的冒泡事件。</summary>
+        </member>
+        <member name="E:AduSkin.Controls.AduIpAddress.TextChanged">
+            <summary>有效文本变化时触发的冒泡事件。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduIpAddress.CompletedEvent">
+            <summary>地址完整且发生变化时触发的冒泡事件。</summary>
+        </member>
+        <member name="E:AduSkin.Controls.AduIpAddress.Completed">
+            <summary>地址完整且发生变化时触发的冒泡事件。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduIpAddress.TextProperty">
+            <summary>当前 IPv4 文本，保留空段位置，支持双向绑定。</summary>
+        </member>
+        <member name="P:AduSkin.Controls.AduIpAddress.Text">
+            <summary>当前 IPv4 文本，保留空段位置，支持双向绑定。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduIpAddress.IsCompletedProperty">
+            <summary>四段均非空且合法时为 true。</summary>
+        </member>
+        <member name="P:AduSkin.Controls.AduIpAddress.IsCompleted">
+            <summary>四段均非空且合法时为 true。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduIpAddress.CellWidthProperty">
+            <summary>单格宽度。</summary>
+        </member>
+        <member name="P:AduSkin.Controls.AduIpAddress.CellWidth">
+            <summary>单格宽度。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduIpAddress.CellHeightProperty">
+            <summary>单格高度。</summary>
+        </member>
+        <member name="P:AduSkin.Controls.AduIpAddress.CellHeight">
+            <summary>单格高度。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduIpAddress.FontSizeProperty">
+            <summary>输入文本字号。</summary>
+        </member>
+        <member name="P:AduSkin.Controls.AduIpAddress.FontSize">
+            <summary>输入文本字号。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduIpAddress.FontWeightProperty">
+            <summary>输入文本字重，默认为 SemiBold。</summary>
+        </member>
+        <member name="P:AduSkin.Controls.AduIpAddress.FontWeight">
+            <summary>输入文本字重，支持样式设置和数据绑定。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduIpAddress.CellCornerRadiusProperty">
+            <summary>单格圆角。</summary>
+        </member>
+        <member name="P:AduSkin.Controls.AduIpAddress.CellCornerRadius">
+            <summary>单格圆角。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduIpAddress.ForegroundProperty">
+            <summary>文本和分隔点前景色。</summary>
+        </member>
+        <member name="P:AduSkin.Controls.AduIpAddress.Foreground">
+            <summary>文本和分隔点前景色。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduIpAddress.CellBackgroundProperty">
+            <summary>单格背景。</summary>
+        </member>
+        <member name="P:AduSkin.Controls.AduIpAddress.CellBackground">
+            <summary>单格背景。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduIpAddress.CellBorderBrushProperty">
+            <summary>单格边框画刷。</summary>
+        </member>
+        <member name="P:AduSkin.Controls.AduIpAddress.CellBorderBrush">
+            <summary>单格边框画刷。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduIpAddress.CellMouseOverBorderBrushProperty">
+            <summary>单格悬停边框画刷。</summary>
+        </member>
+        <member name="P:AduSkin.Controls.AduIpAddress.CellMouseOverBorderBrush">
+            <summary>单格悬停边框画刷。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduIpAddress.CellFocusedBorderBrushProperty">
+            <summary>单格焦点边框画刷。</summary>
+        </member>
+        <member name="P:AduSkin.Controls.AduIpAddress.CellFocusedBorderBrush">
+            <summary>单格焦点边框画刷。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduIpAddress.CellDisabledBackgroundProperty">
+            <summary>单格禁用背景。</summary>
+        </member>
+        <member name="P:AduSkin.Controls.AduIpAddress.CellDisabledBackground">
+            <summary>单格禁用背景。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduIpAddress.CellStyleProperty">
+            <summary>单格 TextBox 样式。</summary>
+        </member>
+        <member name="P:AduSkin.Controls.AduIpAddress.CellStyle">
+            <summary>单格 TextBox 样式。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduIpAddress.IsReadOnlyProperty">
+            <summary>是否禁止用户编辑。</summary>
+        </member>
+        <member name="P:AduSkin.Controls.AduIpAddress.IsReadOnly">
+            <summary>是否禁止用户编辑。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduIpAddress.AcceptsPasteProperty">
+            <summary>是否允许粘贴。</summary>
+        </member>
+        <member name="P:AduSkin.Controls.AduIpAddress.AcceptsPaste">
+            <summary>是否允许粘贴。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduIpAddress.AutoFocusNextProperty">
+            <summary>三位输入完成后是否自动进入下一段。</summary>
+        </member>
+        <member name="P:AduSkin.Controls.AduIpAddress.AutoFocusNext">
+            <summary>三位输入完成后是否自动进入下一段。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduIpAddress.SelectAllOnFocusProperty">
+            <summary>聚焦时是否全选当前段。</summary>
+        </member>
+        <member name="P:AduSkin.Controls.AduIpAddress.SelectAllOnFocus">
+            <summary>聚焦时是否全选当前段。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduIpAddress.CompletedCommandProperty">
+            <summary>完整地址发生变化时执行的命令。</summary>
+        </member>
+        <member name="P:AduSkin.Controls.AduIpAddress.CompletedCommand">
+            <summary>完整地址发生变化时执行的命令。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduIpAddress.CompletedCommandParameterProperty">
+            <summary>完成命令参数；为空时传入完成时的地址。</summary>
+        </member>
+        <member name="P:AduSkin.Controls.AduIpAddress.CompletedCommandParameter">
+            <summary>完成命令参数；为空时传入完成时的地址。</summary>
+        </member>
+        <member name="M:AduSkin.Controls.AduIpAddress.Clear">
+            <summary>清空四段，保留 Text 的绑定。</summary>
+        </member>
+        <member name="M:AduSkin.Controls.AduIpAddress.FocusFirst">
+            <summary>聚焦首段。</summary>
+        </member>
+        <member name="M:AduSkin.Controls.AduIpAddress.FocusCell(System.Int32)">
+            <summary>聚焦指定段，索引为 0–3。</summary>
+        </member>
         <member name="F:AduSkin.Controls.AduListBox.EnableRectangleSelectionProperty">
             <summary>
             是否启用拖拽框选功能
@@ -7051,6 +7372,9 @@
             <summary>
             平滑动画
             </summary> 
+        </member>
+        <member name="F:AduSkin.Controls.AduLoading.SpeedRatioProperty">
+            <summary>A finite, nonnegative speed multiplier. Zero pauses the animation.</summary>
         </member>
         <member name="M:AduSkin.Controls.AduMessageBox.Show(System.String)">
             <summary>
@@ -7214,6 +7538,32 @@
             <summary>
             InitializeComponent
             </summary>
+        </member>
+        <member name="T:AduSkin.Controls.AduAnchorNavigation">
+            <summary>
+            自动生成目录的分区导航。所有分区位于同一个滚动区域，支持点击定位与滚动选中。
+            </summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduAnchorNavigation.SelectedIndexProperty">
+            <summary>当前分区的索引；支持双向绑定。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduAnchorNavigation.NavigationWidthProperty">
+            <summary>目录区域宽度。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduAnchorNavigation.ScrollOffsetProperty">
+            <summary>定位分区时在顶部预留的距离。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduAnchorNavigation.NavigationItemTemplateProperty">
+            <summary>目录标题模板；数据上下文为分区的 Header。</summary>
+        </member>
+        <member name="F:AduSkin.Controls.AduAnchorNavigation.NavigationItemContainerStyleProperty">
+            <summary>目录项容器样式。</summary>
+        </member>
+        <member name="M:AduSkin.Controls.AduAnchorNavigation.ScrollToSection(System.Int32)">
+            <summary>滚动到指定分区；重复调用也可重新定位当前分区。</summary>
+        </member>
+        <member name="T:AduSkin.Controls.AduAnchorSection">
+            <summary>锚点导航中的一个内容分区，Header 同时用作目录标题。</summary>
         </member>
         <member name="T:AduSkin.Controls.AduBreadcrumbBar">
             <summary>
@@ -7440,16 +7790,6 @@
             下拉项选择命令
             </summary>
         </member>
-        <member name="T:AduSkin.Controls.AduScaleNavigationItem">
-            <summary>
-            <see cref="T:AduSkin.Controls.AduScaleNavigationRail"/> 的刻度项容器。
-            </summary>
-        </member>
-        <member name="T:AduSkin.Controls.AduScaleNavigationRail">
-            <summary>
-            可滚动的刻度式导航列表，支持悬浮预览、邻近刻度联动和点击命令。
-            </summary>
-        </member>
         <member name="T:AduSkin.Controls.BreadcrumbNode">
             <summary>
             面包屑导航节点数据模型
@@ -7508,6 +7848,16 @@
         <member name="M:AduSkin.Controls.BreadcrumbNode.CreatePath(System.String,System.Char)">
             <summary>
             从路径字符串创建节点链
+            </summary>
+        </member>
+        <member name="T:AduSkin.Controls.AduScaleNavigationItem">
+            <summary>
+            <see cref="T:AduSkin.Controls.AduScaleNavigationRail"/> 的刻度项容器。
+            </summary>
+        </member>
+        <member name="T:AduSkin.Controls.AduScaleNavigationRail">
+            <summary>
+            可滚动的刻度式导航列表，支持悬浮预览、邻近刻度联动和点击命令。
             </summary>
         </member>
         <member name="T:AduSkin.Controls.Notification.AduNotificationManager">
@@ -8882,6 +9232,11 @@
             将字符串路径数据转换为 Geometry 的转换器
             </summary>
         </member>
+        <member name="T:AduSkin.BindingProxy">
+            <summary>
+            绑定代理
+            </summary>
+        </member>
         <member name="T:AduSkin.Datas.ButtonType">
             <summary>
             Button类型
@@ -9122,6 +9477,33 @@
             自定义图标动画
             </summary>
         </member>
+        <member name="F:AduSkin.Datas.LoadingType.Ring">
+            <summary>淡色圆环搭配四分之一圆弧旋转。</summary>
+        </member>
+        <member name="F:AduSkin.Datas.LoadingType.Arc">
+            <summary>带缺口的圆弧旋转。</summary>
+        </member>
+        <member name="F:AduSkin.Datas.LoadingType.DoubleArc">
+            <summary>内外圆弧反向旋转。</summary>
+        </member>
+        <member name="F:AduSkin.Datas.LoadingType.PulsingDots">
+            <summary>三个圆点依次缩放并改变透明度。</summary>
+        </member>
+        <member name="F:AduSkin.Datas.LoadingType.TypingIndicator">
+            <summary>三个圆点依次上浮并改变透明度，模拟输入中状态。</summary>
+        </member>
+        <member name="F:AduSkin.Datas.LoadingType.DnaHelix">
+            <summary>双色圆点交错摆动，形成 DNA 双螺旋。</summary>
+        </member>
+        <member name="F:AduSkin.Datas.LoadingType.SlidingBar">
+            <summary>两根圆角滑条依次穿过圆角轨道。</summary>
+        </member>
+        <member name="F:AduSkin.Datas.LoadingType.SlidingDots">
+            <summary>四个圆点依次滑入并向右淡出。</summary>
+        </member>
+        <member name="F:AduSkin.Datas.LoadingType.OrbitTrail">
+            <summary>五个渐小圆点展开收拢，形成旋转拖尾。</summary>
+        </member>
         <member name="F:AduSkin.Datas.DatePickerType.SingleDate">
             <summary>
             单个日期
@@ -9197,115 +9579,195 @@
                 装箱后的值类型（用于提高效率）
             </summary>
         </member>
-        <member name="F:AduSkin.Extended.PopupWindow.AduPopupService.ModuleSingletonOpeneds">
+        <member name="T:AduSkin.Extendeds.Messages.Messenger">
             <summary>
-            记录打开窗口实例
+            线程安全的进程内同步消息通知。接收者使用弱生命周期，不自动切换 UI 线程。
             </summary>
         </member>
-        <member name="M:AduSkin.Extended.PopupWindow.AduPopupService.PopupContent(AduSkin.Extended.PopupWindow.AduPopupWindowOption)">
+        <member name="P:AduSkin.Extendeds.Messages.Messenger.Default">
+            <summary>获取共享消息实例。也可创建独立实例隔离业务会话。</summary>
+        </member>
+        <member name="M:AduSkin.Extendeds.Messages.Messenger.Register``1(System.Object,System.Action{``0})">
+            <summary>登记无 token 的消息订阅。接收者不能为空。</summary>
+        </member>
+        <member name="M:AduSkin.Extendeds.Messages.Messenger.Register``1(System.Object,System.Object,System.Action{``0})">
             <summary>
-            打开普通窗口
+            登记指定类型和 token 的订阅。支持实例方法、静态方法及捕获变量的 lambda。
+            重复登记会产生多次投递。
             </summary>
         </member>
-        <member name="M:AduSkin.Extended.PopupWindow.AduPopupService.Window_Closed(System.Object,System.EventArgs)">
-            <summary>
-            窗口关闭
-            </summary> 
+        <member name="M:AduSkin.Extendeds.Messages.Messenger.Send``1(``0)">
+            <summary>同步发送无 token 消息；回调失败时继续投递，最后抛出 AggregateException。</summary>
         </member>
-        <member name="M:AduSkin.Extended.PopupWindow.AduPopupService.PopupDialogContent(AduSkin.Extended.PopupWindow.AduPopupWindowOption)">
+        <member name="M:AduSkin.Extendeds.Messages.Messenger.Send``1(``0,System.Object)">
             <summary>
-            打开模态窗口
+            按登记顺序同步投递到发送开始时的订阅快照。匹配准确的泛型类型和相等的 token。
+            回调在调用线程执行，集合锁不会覆盖用户代码；多个并发 Send 可并发调用同一接收者。
             </summary>
         </member>
-        <member name="M:AduSkin.Extended.PopupWindow.AduPopupService.ActiveSingleWindow(System.Type)">
-            <summary>
-            激活已打开窗口
-            </summary> 
+        <member name="M:AduSkin.Extendeds.Messages.Messenger.Unregister(System.Object)">
+            <summary>注销接收者的全部订阅，不等待已经开始执行的回调。</summary>
         </member>
-        <member name="M:AduSkin.Extended.PopupWindow.AduPopupService.PopupProgressContent(AduSkin.Extended.PopupWindow.AduProgressOption)">
+        <member name="M:AduSkin.Extendeds.Messages.Messenger.Unregister``1(System.Object,System.Object)">
+            <summary>注销接收者指定类型和 token 的全部订阅。</summary>
+        </member>
+        <member name="M:AduSkin.Extendeds.Messages.Messenger.Unregister``1(System.Object,System.Object,System.Action{``0})">
+            <summary>按完整委托身份（方法及目标对象）注销，lambda 需保留原委托实例。</summary>
+        </member>
+        <member name="T:AduSkin.Extendeds.Modifys.ModifyAction">
             <summary>
-            打开进度/等待窗口
+            修改记录类型。
             </summary>
         </member>
-        <member name="T:AduSkin.Extended.PopupWindow.AduPopupWindow">
+        <member name="T:AduSkin.Extendeds.Modifys.ModifyChangesAcceptedEventArgs">
             <summary>
-            AduPopupWindow
+            Event data raised when ModifyTracker accepts current records.
             </summary>
         </member>
-        <member name="P:AduSkin.Extended.PopupWindow.AduPopupWindow.Option">
+        <member name="T:AduSkin.Extendeds.Modifys.ModifyFieldValue">
             <summary>
-            窗口属性
+            修改记录中的单个字段值。
             </summary>
         </member>
-        <member name="M:AduSkin.Extended.PopupWindow.AduPopupWindow.InitializeComponent">
+        <member name="T:AduSkin.Extendeds.Modifys.ModifyKeyAttribute">
             <summary>
-            InitializeComponent
+            标记对象的业务标识字段，便于在集合记录中识别被修改的对象。
             </summary>
         </member>
-        <member name="P:AduSkin.Extended.PopupWindow.AduPopupWindowOption.Description">
+        <member name="T:AduSkin.Extendeds.Modifys.ModifyRecord">
             <summary>
-            描述
+            一条对象或集合修改记录。
             </summary>
         </member>
-        <member name="P:AduSkin.Extended.PopupWindow.AduProgressOption.MessageButtonType">
+        <member name="T:AduSkin.Extendeds.Modifys.ModifySnapshot">
             <summary>
-            按钮类型
+            被记录对象的字段快照。
             </summary>
         </member>
-        <member name="P:AduSkin.Extended.PopupWindow.AduProgressOption.PopupDelay">
+        <member name="T:AduSkin.Extendeds.Modifys.ModifyTrackAttribute">
             <summary>
-            弹窗等待时间
+            Marks a property that should be detected and recorded by ModifyTracker.
             </summary>
         </member>
-        <member name="P:AduSkin.Extended.PopupWindow.AduProgressOption.AsyncTask">
+        <member name="P:AduSkin.Extendeds.Modifys.ModifyTrackAttribute.DisplayName">
             <summary>
-            当前执行任务
+            Display name used in modify records. When empty, the property name is used.
             </summary>
         </member>
-        <member name="P:AduSkin.Extended.PopupWindow.AduProgressOption.ExceptionHandle">
+        <member name="P:AduSkin.Extendeds.Modifys.ModifyTrackAttribute.IsNested">
             <summary>
-            异常处理
+            When true, the property value is expanded as a nested object and its tracked fields are recorded.
             </summary>
         </member>
-        <member name="P:AduSkin.Extended.PopupWindow.AduProgressOption.ProgressMessage">
+        <member name="T:AduSkin.Extendeds.Modifys.ModifyTracker">
             <summary>
-            进度消息
+            监听对象属性和集合变化，并只记录带有 ModifyTrackAttribute 的字段。
             </summary>
         </member>
-        <member name="P:AduSkin.Extended.PopupWindow.AduProgressOption.Value">
+        <member name="P:AduSkin.Extendeds.Modifys.ModifyTracker.RecordMoveChanges">
             <summary>
-            当前进度值
+            是否记录集合移动。关闭时，集合项索引变化不会生成 Move 记录。
             </summary>
         </member>
-        <member name="P:AduSkin.Extended.PopupWindow.AduProgressOption.Minimum">
+        <member name="M:AduSkin.Extendeds.Modifys.ModifyTracker.ClearCache">
             <summary>
-            最小值
+            Clears static reflection caches used by ModifyTracker.
             </summary>
         </member>
-        <member name="P:AduSkin.Extended.PopupWindow.AduProgressOption.Maximum">
+        <member name="M:AduSkin.Extendeds.Modifys.ModifyTracker.CaptureBaseline">
             <summary>
-            最大值
+            重新保存当前对象和集合状态，作为下一次 DetectChanges 的比较基准。
             </summary>
         </member>
-        <member name="T:AduSkin.Extended.PopupWindow.AduProgressWindow">
+        <member name="M:AduSkin.Extendeds.Modifys.ModifyTracker.DetectChanges">
             <summary>
-            AduProgressWindow
+            手动比较当前状态和基准快照，并刷新 Records。
             </summary>
         </member>
-        <member name="M:AduSkin.Extended.PopupWindow.AduProgressWindow.InitializeComponent">
+        <member name="T:AduSkin.Extendeds.Modifys.ModifyTrackMode">
             <summary>
-            InitializeComponent
+            修改记录生成方式。
             </summary>
         </member>
-        <member name="P:AduSkin.Extended.PopupWindow.ProgressWindowDataContext.Option">
+        <member name="F:AduSkin.Extendeds.Modifys.ModifyTrackMode.Immediate">
             <summary>
-            窗口属性
+            属性或集合发生变化时立即记录。
             </summary>
         </member>
-        <member name="M:AduSkin.Extended.PopupWindow.ProgressWindowDataContext.WaitRunTask">
+        <member name="F:AduSkin.Extendeds.Modifys.ModifyTrackMode.Manual">
             <summary>
-            执行任务
-            </summary> 
+            先保存基准快照，调用 DetectChanges 时再一次性比较并生成记录。
+            </summary>
+        </member>
+        <member name="T:AduSkin.Extendeds.Tasks.CompositeLoopTaskBase">
+            <summary>
+            组合轮询基类：一个 Task 内维护多个功能，各功能按自己的间隔执行。
+            派生类设置 Name、Interval，并在构造函数中通过 RegisterAction 注册功能。
+            </summary>
+            <remarks>
+            Interval 是检查到期时间的粒度，建议设置为各功能间隔的公约数。
+            例如功能间隔为 2000 和 5000 毫秒时，总轮询间隔可设为 1000 毫秒。
+            动作按注册顺序同步执行，耗时动作会推迟后续动作；异步方法不能作为 async void Action 注册。
+            </remarks>
+        </member>
+        <member name="E:AduSkin.Extendeds.Tasks.CompositeLoopTaskBase.ActionExceptionEvent">
+            <summary>
+            单项功能执行失败时通知调用方；该异常不会中断后续功能。
+            此类异常已在组合任务内部处理，不再传递给 LoopTaskManager.ExceptionEvent。
+            </summary>
+        </member>
+        <member name="M:AduSkin.Extendeds.Tasks.CompositeLoopTaskBase.#ctor(System.Func{System.Boolean})">
+            <summary>
+            创建组合轮询任务，默认使用 Stopwatch 计时。
+            </summary>
+            <param name="shouldStop">可选停止条件；返回 true 时跳过本轮剩余功能。</param>
+        </member>
+        <member name="M:AduSkin.Extendeds.Tasks.CompositeLoopTaskBase.#ctor(System.Func{System.Int64},System.Func{System.Boolean})">
+            <summary>
+            使用指定的时间来源创建组合轮询任务，便于测试或接入自定义单调时钟。
+            </summary>
+            <param name="elapsedMilliseconds">返回非负、单调递增的累计毫秒数。</param>
+            <param name="shouldStop">可选停止条件；返回 true 时跳过本轮剩余功能。</param>
+        </member>
+        <member name="M:AduSkin.Extendeds.Tasks.CompositeLoopTaskBase.RegisterAction(System.String,System.Int32,System.Action)">
+            <summary>
+            在派生类构造函数中注册功能；注册列表仅在启动前配置，运行中不修改。
+            每项功能在第一次轮询时立即执行。
+            </summary>
+            <param name="name">功能名称，用于异常通知和诊断。</param>
+            <param name="interval">功能的执行间隔，单位：毫秒，必须大于 0。</param>
+            <param name="action">同步执行动作。不要传入 async lambda。</param>
+        </member>
+        <member name="M:AduSkin.Extendeds.Tasks.CompositeLoopTaskBase.ExecuteAsync(System.Threading.CancellationToken)">
+            <summary>
+            遍历功能集合：到期执行，未到期跳过；取消或满足停止条件时结束本轮。
+            </summary>
+            <param name="token">在每项功能开始前检查的取消令牌。</param>
+        </member>
+        <member name="T:AduSkin.Extendeds.Tasks.CompositeLoopTaskExceptionEventArgs">
+            <summary>
+            组合轮询中某项功能执行失败时的事件参数。
+            </summary>
+        </member>
+        <member name="M:AduSkin.Extendeds.Tasks.CompositeLoopTaskExceptionEventArgs.#ctor(AduSkin.Extendeds.Tasks.ILoopTask,System.String,System.Exception)">
+            <summary>
+            创建单项功能异常事件参数。
+            </summary>
+        </member>
+        <member name="P:AduSkin.Extendeds.Tasks.CompositeLoopTaskExceptionEventArgs.LoopTask">
+            <summary>
+            所属的组合轮询任务。
+            </summary>
+        </member>
+        <member name="P:AduSkin.Extendeds.Tasks.CompositeLoopTaskExceptionEventArgs.ActionName">
+            <summary>
+            通过 RegisterAction 注册的功能名称。
+            </summary>
+        </member>
+        <member name="P:AduSkin.Extendeds.Tasks.CompositeLoopTaskExceptionEventArgs.Exception">
+            <summary>
+            该功能抛出的原始异常。
+            </summary>
         </member>
         <member name="T:AduSkin.Extendeds.Tasks.ILoopTask">
             <summary>
@@ -9437,6 +9899,211 @@
             <summary>
             重启所有任务
             </summary>
+        </member>
+        <member name="T:AduSkin.Extendeds.UndoRedo.UndoRedoManager">
+            <summary>
+            单线程内存撤销/重做管理器。属性值和集合元素按引用保存，不执行深拷贝。
+            </summary>
+        </member>
+        <member name="P:AduSkin.Extendeds.UndoRedo.UndoRedoManager.MaxStackSize">
+            <summary>
+            最大栈大小，默认 100
+            </summary>
+        </member>
+        <member name="P:AduSkin.Extendeds.UndoRedo.UndoRedoManager.CanUndo">
+            <summary>
+            是否可以撤销。
+            </summary>
+        </member>
+        <member name="P:AduSkin.Extendeds.UndoRedo.UndoRedoManager.CanRedo">
+            <summary>
+            是否可以重做。
+            </summary>
+        </member>
+        <member name="P:AduSkin.Extendeds.UndoRedo.UndoRedoManager.UndoCount">
+            <summary>
+            撤销栈中的命令数量。
+            </summary>
+        </member>
+        <member name="P:AduSkin.Extendeds.UndoRedo.UndoRedoManager.RedoCount">
+            <summary>
+            重做栈中的命令数量。
+            </summary>
+        </member>
+        <member name="P:AduSkin.Extendeds.UndoRedo.UndoRedoManager.NextUndoDescription">
+            <summary>
+            下一条撤销命令的描述。
+            </summary>
+        </member>
+        <member name="P:AduSkin.Extendeds.UndoRedo.UndoRedoManager.NextRedoDescription">
+            <summary>
+            下一条重做命令的描述。
+            </summary>
+        </member>
+        <member name="M:AduSkin.Extendeds.UndoRedo.UndoRedoManager.ExecuteCommand(AduSkin.Utility.Commands.ICommand)">
+            <summary>
+            执行命令，并自动加入撤销栈。
+            </summary>
+        </member>
+        <member name="M:AduSkin.Extendeds.UndoRedo.UndoRedoManager.RecordCommand(AduSkin.Utility.Commands.ICommand)">
+            <summary>
+            记录已经执行完成的命令。用于属性/集合自动监听场景。
+            </summary>
+        </member>
+        <member name="M:AduSkin.Extendeds.UndoRedo.UndoRedoManager.Undo">
+            <summary>
+            撤销上一条命令。命令抛出异常时保留历史；业务数据回滚由命令自身负责。
+            </summary>
+        </member>
+        <member name="M:AduSkin.Extendeds.UndoRedo.UndoRedoManager.Redo">
+            <summary>
+            重做上一条被撤销的命令。命令抛出异常时保留历史；业务数据回滚由命令自身负责。
+            </summary>
+        </member>
+        <member name="M:AduSkin.Extendeds.UndoRedo.UndoRedoManager.Clear">
+            <summary>
+            清空所有历史。
+            </summary>
+        </member>
+        <member name="M:AduSkin.Extendeds.UndoRedo.UndoRedoManager.GetUndoHistory">
+            <summary>
+            获取撤销历史，从新到旧。
+            </summary>
+        </member>
+        <member name="M:AduSkin.Extendeds.UndoRedo.UndoRedoManager.GetRedoHistory">
+            <summary>
+            获取重做历史，从新到旧。
+            </summary>
+        </member>
+        <member name="M:AduSkin.Extendeds.UndoRedo.UndoRedoManager.TrackProperties(System.ComponentModel.INotifyPropertyChanged,System.String[])">
+            <summary>
+            监听对象属性变化，并自动记录撤销/重做命令。
+            </summary>
+            <param name="source">实现 INotifyPropertyChanged 的对象。</param>
+            <param name="propertyNames">要监听的属性名；为空时监听所有公开可读写属性。</param>
+        </member>
+        <member name="M:AduSkin.Extendeds.UndoRedo.UndoRedoManager.TrackCollection(System.Collections.IList)">
+            <summary>
+            监听 IList 集合的新增、删除、替换、移动和 Reset 变化，并自动记录撤销/重做命令。
+            </summary>
+        </member>
+        <member name="M:AduSkin.Extendeds.UndoRedo.UndoRedoManager.TrackCollection(System.Collections.IList,System.Boolean,System.String[])">
+            <summary>
+            监听 IList 集合变化；trackItemProperties 为 true 时，也会自动监听集合内元素的属性变化。
+            </summary>
+            <param name="collection">同时实现 IList 和 INotifyCollectionChanged 的集合，例如 ObservableCollection&lt;T&gt;。</param>
+            <param name="trackItemProperties">是否跟踪集合内元素属性。</param>
+            <param name="itemPropertyNames">要监听的元素属性名；为空时监听元素所有公开可读写属性。</param>
+        </member>
+        <member name="F:AduSkin.Extended.PopupWindow.AduPopupService.ModuleSingletonOpeneds">
+            <summary>
+            记录打开窗口实例
+            </summary>
+        </member>
+        <member name="M:AduSkin.Extended.PopupWindow.AduPopupService.PopupContent(AduSkin.Extended.PopupWindow.AduPopupWindowOption)">
+            <summary>
+            打开普通窗口
+            </summary>
+        </member>
+        <member name="M:AduSkin.Extended.PopupWindow.AduPopupService.Window_Closed(System.Object,System.EventArgs)">
+            <summary>
+            窗口关闭
+            </summary> 
+        </member>
+        <member name="M:AduSkin.Extended.PopupWindow.AduPopupService.PopupDialogContent(AduSkin.Extended.PopupWindow.AduPopupWindowOption)">
+            <summary>
+            打开模态窗口
+            </summary>
+        </member>
+        <member name="M:AduSkin.Extended.PopupWindow.AduPopupService.ActiveSingleWindow(System.Type)">
+            <summary>
+            激活已打开窗口
+            </summary> 
+        </member>
+        <member name="M:AduSkin.Extended.PopupWindow.AduPopupService.PopupProgressContent(AduSkin.Extended.PopupWindow.AduProgressOption)">
+            <summary>
+            打开进度/等待窗口
+            </summary>
+        </member>
+        <member name="T:AduSkin.Extended.PopupWindow.AduPopupWindow">
+            <summary>
+            AduPopupWindow
+            </summary>
+        </member>
+        <member name="P:AduSkin.Extended.PopupWindow.AduPopupWindow.Option">
+            <summary>
+            窗口属性
+            </summary>
+        </member>
+        <member name="M:AduSkin.Extended.PopupWindow.AduPopupWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="P:AduSkin.Extended.PopupWindow.AduPopupWindowOption.Description">
+            <summary>
+            描述
+            </summary>
+        </member>
+        <member name="P:AduSkin.Extended.PopupWindow.AduProgressOption.MessageButtonType">
+            <summary>
+            按钮类型
+            </summary>
+        </member>
+        <member name="P:AduSkin.Extended.PopupWindow.AduProgressOption.PopupDelay">
+            <summary>
+            弹窗等待时间
+            </summary>
+        </member>
+        <member name="P:AduSkin.Extended.PopupWindow.AduProgressOption.AsyncTask">
+            <summary>
+            当前执行任务
+            </summary>
+        </member>
+        <member name="P:AduSkin.Extended.PopupWindow.AduProgressOption.ExceptionHandle">
+            <summary>
+            异常处理
+            </summary>
+        </member>
+        <member name="P:AduSkin.Extended.PopupWindow.AduProgressOption.ProgressMessage">
+            <summary>
+            进度消息
+            </summary>
+        </member>
+        <member name="P:AduSkin.Extended.PopupWindow.AduProgressOption.Value">
+            <summary>
+            当前进度值
+            </summary>
+        </member>
+        <member name="P:AduSkin.Extended.PopupWindow.AduProgressOption.Minimum">
+            <summary>
+            最小值
+            </summary>
+        </member>
+        <member name="P:AduSkin.Extended.PopupWindow.AduProgressOption.Maximum">
+            <summary>
+            最大值
+            </summary>
+        </member>
+        <member name="T:AduSkin.Extended.PopupWindow.AduProgressWindow">
+            <summary>
+            AduProgressWindow
+            </summary>
+        </member>
+        <member name="M:AduSkin.Extended.PopupWindow.AduProgressWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="P:AduSkin.Extended.PopupWindow.ProgressWindowDataContext.Option">
+            <summary>
+            窗口属性
+            </summary>
+        </member>
+        <member name="M:AduSkin.Extended.PopupWindow.ProgressWindowDataContext.WaitRunTask">
+            <summary>
+            执行任务
+            </summary> 
         </member>
         <member name="T:AduSkin.Interactivity.ControlCommands">
             <summary>
@@ -9800,9 +10467,35 @@
             <param name="value">语言值</param>
             <returns>状态</returns>
         </member>
-        <member name="F:AduSkin.Themes.Colors.ColorToken.PrimaryBrush">
+        <member name="F:AduSkin.AduSkinTheme.PrimaryAlphas">
             <summary>
-            主题色
+            仅维护库自身声明的颜色键，避免误改使用方添加的 PrimaryColor* 自定义资源。
+            </summary>
+        </member>
+        <member name="M:AduSkin.AduSkinTheme.#ctor">
+            <summary>
+            默认初始化主题色和必要资源
+            </summary>
+        </member>
+        <member name="F:AduSkin.AduSkinTheme._themeResources">
+            <summary>
+            与代码注入的主色分开管理，明暗切换只替换这一份资源。
+            </summary>
+        </member>
+        <member name="M:AduSkin.AduSkinTheme.SetPrimaryColor(System.Windows.Media.Color)">
+            <summary>
+            在 UI 线程更新应用主色及其透明色变体。
+            </summary>
+            <param name="color">仅采用 RGB；各资源原有的 Alpha 保持不变。</param>
+        </member>
+        <member name="M:AduSkin.AduSkinTheme.ApplyPrimaryColor(System.Windows.Media.Color)">
+            <summary>
+            只更新已声明的主色资源；返回是否发生 RGB 变化。
+            </summary>
+        </member>
+        <member name="M:AduSkin.AduSkinTheme.ChangeTheme(AduSkin.ThemeType)">
+            <summary>
+            替换明暗配色字典，保留当前主色及各透明度。
             </summary>
         </member>
         <member name="F:AduSkin.ViewDataContextMapping.lazy">
@@ -10038,101 +10731,6 @@
             通知命令源重新查询 <see cref="M:AduSkin.Utility.Commands.RelayCommand`1.CanExecute(System.Object)"/>。
             命名及行为与 CommunityToolkit.Mvvm 的 RelayCommand 保持一致。
             </summary>
-        </member>
-        <member name="T:AduSkin.Utility.Commands.UndoRedoManager">
-            <summary>
-            撤销/重做管理器
-            </summary>
-        </member>
-        <member name="P:AduSkin.Utility.Commands.UndoRedoManager.MaxStackSize">
-            <summary>
-            最大栈大小，默认 100
-            </summary>
-        </member>
-        <member name="P:AduSkin.Utility.Commands.UndoRedoManager.CanUndo">
-            <summary>
-            是否可以撤销。
-            </summary>
-        </member>
-        <member name="P:AduSkin.Utility.Commands.UndoRedoManager.CanRedo">
-            <summary>
-            是否可以重做。
-            </summary>
-        </member>
-        <member name="P:AduSkin.Utility.Commands.UndoRedoManager.UndoCount">
-            <summary>
-            撤销栈中的命令数量。
-            </summary>
-        </member>
-        <member name="P:AduSkin.Utility.Commands.UndoRedoManager.RedoCount">
-            <summary>
-            重做栈中的命令数量。
-            </summary>
-        </member>
-        <member name="P:AduSkin.Utility.Commands.UndoRedoManager.NextUndoDescription">
-            <summary>
-            下一条撤销命令的描述。
-            </summary>
-        </member>
-        <member name="P:AduSkin.Utility.Commands.UndoRedoManager.NextRedoDescription">
-            <summary>
-            下一条重做命令的描述。
-            </summary>
-        </member>
-        <member name="M:AduSkin.Utility.Commands.UndoRedoManager.ExecuteCommand(AduSkin.Utility.Commands.ICommand)">
-            <summary>
-            执行命令，并自动加入撤销栈。
-            </summary>
-        </member>
-        <member name="M:AduSkin.Utility.Commands.UndoRedoManager.RecordCommand(AduSkin.Utility.Commands.ICommand)">
-            <summary>
-            记录已经执行完成的命令。用于属性/集合自动监听场景。
-            </summary>
-        </member>
-        <member name="M:AduSkin.Utility.Commands.UndoRedoManager.Undo">
-            <summary>
-            撤销上一条命令。
-            </summary>
-        </member>
-        <member name="M:AduSkin.Utility.Commands.UndoRedoManager.Redo">
-            <summary>
-            重做上一条被撤销的命令。
-            </summary>
-        </member>
-        <member name="M:AduSkin.Utility.Commands.UndoRedoManager.Clear">
-            <summary>
-            清空所有历史。
-            </summary>
-        </member>
-        <member name="M:AduSkin.Utility.Commands.UndoRedoManager.GetUndoHistory">
-            <summary>
-            获取撤销历史，从新到旧。
-            </summary>
-        </member>
-        <member name="M:AduSkin.Utility.Commands.UndoRedoManager.GetRedoHistory">
-            <summary>
-            获取重做历史，从新到旧。
-            </summary>
-        </member>
-        <member name="M:AduSkin.Utility.Commands.UndoRedoManager.TrackProperties(System.ComponentModel.INotifyPropertyChanged,System.String[])">
-            <summary>
-            监听对象属性变化，并自动记录撤销/重做命令。
-            </summary>
-            <param name="source">实现 INotifyPropertyChanged 的对象。</param>
-            <param name="propertyNames">要监听的属性名；为空时监听所有公开可读写属性。</param>
-        </member>
-        <member name="M:AduSkin.Utility.Commands.UndoRedoManager.TrackCollection(System.Collections.IList)">
-            <summary>
-            监听 IList 集合的新增、删除、替换、移动和 Reset 变化，并自动记录撤销/重做命令。
-            </summary>
-        </member>
-        <member name="M:AduSkin.Utility.Commands.UndoRedoManager.TrackCollection(System.Collections.IList,System.Boolean,System.String[])">
-            <summary>
-            监听 IList 集合变化；trackItemProperties 为 true 时，也会自动监听集合内元素的属性变化。
-            </summary>
-            <param name="collection">同时实现 IList 和 INotifyCollectionChanged 的集合，例如 ObservableCollection&lt;T&gt;。</param>
-            <param name="trackItemProperties">是否跟踪集合内元素属性。</param>
-            <param name="itemPropertyNames">要监听的元素属性名；为空时监听元素所有公开可读写属性。</param>
         </member>
         <member name="T:AduSkin.Utility.DragDropBehavior">
             <summary>
@@ -10392,156 +10990,6 @@
             亮度 0 - 100
             </summary>
         </member>
-        <member name="T:AduSkin.Utility.Messages.Messenger">
-            <summary>
-            简化版的 Messenger，支持弱引用，避免内存泄漏
-            </summary>
-        </member>
-        <member name="P:AduSkin.Utility.Messages.Messenger.Default">
-            <summary>
-            获取默认的 Messenger 实例（单例）
-            </summary>
-        </member>
-        <member name="M:AduSkin.Utility.Messages.Messenger.Register``1(System.Object,System.Action{``0})">
-            <summary>
-            注册一个消息接收者
-            </summary>
-            <typeparam name="TMessage">消息类型</typeparam>
-            <param name="recipient">接收者对象（用于弱引用）</param>
-            <param name="action">接收到消息后执行的操作</param>
-        </member>
-        <member name="M:AduSkin.Utility.Messages.Messenger.Register``1(System.Object,System.Object,System.Action{``0})">
-            <summary>
-            注册一个带 token 的消息接收者（用于区分相同消息类型的不同订阅）
-            </summary>
-        </member>
-        <member name="M:AduSkin.Utility.Messages.Messenger.Send``1(``0)">
-            <summary>
-            发送消息
-            </summary>
-            <typeparam name="TMessage">消息类型</typeparam>
-            <param name="message">消息内容</param>
-        </member>
-        <member name="M:AduSkin.Utility.Messages.Messenger.Send``1(``0,System.Object)">
-            <summary>
-            发送带 token 的消息
-            </summary>
-        </member>
-        <member name="M:AduSkin.Utility.Messages.Messenger.Unregister(System.Object)">
-            <summary>
-            注销某个接收者的所有消息注册
-            </summary>
-        </member>
-        <member name="M:AduSkin.Utility.Messages.Messenger.Unregister``1(System.Object,System.Object)">
-            <summary>
-            注销指定接收者中特定消息类型和特定 token 的消息
-            </summary>
-        </member>
-        <member name="M:AduSkin.Utility.Messages.Messenger.Unregister``1(System.Object,System.Object,System.Action{``0})">
-            <summary>
-            注销指定接收者中特定消息类型、特定 token 和特定 action 的消息
-            </summary>
-        </member>
-        <member name="M:AduSkin.Utility.Messages.Messenger.PurgeDeadReferences">
-            <summary>
-            清理所有无效的弱引用
-            </summary>
-        </member>
-        <member name="T:AduSkin.Utility.Messages.WeakActionAndToken">
-            <summary>
-            内部存储结构
-            </summary>
-        </member>
-        <member name="T:AduSkin.Utility.Messages.WeakAction">
-            <summary>
-            弱操作基类
-            </summary>
-        </member>
-        <member name="T:AduSkin.Utility.Modifys.ModifyAction">
-            <summary>
-            修改记录类型。
-            </summary>
-        </member>
-        <member name="T:AduSkin.Utility.Modifys.ModifyChangesAcceptedEventArgs">
-            <summary>
-            Event data raised when ModifyTracker accepts current records.
-            </summary>
-        </member>
-        <member name="T:AduSkin.Utility.Modifys.ModifyFieldValue">
-            <summary>
-            修改记录中的单个字段值。
-            </summary>
-        </member>
-        <member name="T:AduSkin.Utility.Modifys.ModifyKeyAttribute">
-            <summary>
-            标记对象的业务标识字段，便于在集合记录中识别被修改的对象。
-            </summary>
-        </member>
-        <member name="T:AduSkin.Utility.Modifys.ModifyRecord">
-            <summary>
-            一条对象或集合修改记录。
-            </summary>
-        </member>
-        <member name="T:AduSkin.Utility.Modifys.ModifySnapshot">
-            <summary>
-            被记录对象的字段快照。
-            </summary>
-        </member>
-        <member name="T:AduSkin.Utility.Modifys.ModifyTrackAttribute">
-            <summary>
-            Marks a property that should be detected and recorded by ModifyTracker.
-            </summary>
-        </member>
-        <member name="P:AduSkin.Utility.Modifys.ModifyTrackAttribute.DisplayName">
-            <summary>
-            Display name used in modify records. When empty, the property name is used.
-            </summary>
-        </member>
-        <member name="P:AduSkin.Utility.Modifys.ModifyTrackAttribute.IsNested">
-            <summary>
-            When true, the property value is expanded as a nested object and its tracked fields are recorded.
-            </summary>
-        </member>
-        <member name="T:AduSkin.Utility.Modifys.ModifyTracker">
-            <summary>
-            监听对象属性和集合变化，并只记录带有 ModifyTrackAttribute 的字段。
-            </summary>
-        </member>
-        <member name="P:AduSkin.Utility.Modifys.ModifyTracker.RecordMoveChanges">
-            <summary>
-            是否记录集合移动。关闭时，集合项索引变化不会生成 Move 记录。
-            </summary>
-        </member>
-        <member name="M:AduSkin.Utility.Modifys.ModifyTracker.ClearCache">
-            <summary>
-            Clears static reflection caches used by ModifyTracker.
-            </summary>
-        </member>
-        <member name="M:AduSkin.Utility.Modifys.ModifyTracker.CaptureBaseline">
-            <summary>
-            重新保存当前对象和集合状态，作为下一次 DetectChanges 的比较基准。
-            </summary>
-        </member>
-        <member name="M:AduSkin.Utility.Modifys.ModifyTracker.DetectChanges">
-            <summary>
-            手动比较当前状态和基准快照，并刷新 Records。
-            </summary>
-        </member>
-        <member name="T:AduSkin.Utility.Modifys.ModifyTrackMode">
-            <summary>
-            修改记录生成方式。
-            </summary>
-        </member>
-        <member name="F:AduSkin.Utility.Modifys.ModifyTrackMode.Immediate">
-            <summary>
-            属性或集合发生变化时立即记录。
-            </summary>
-        </member>
-        <member name="F:AduSkin.Utility.Modifys.ModifyTrackMode.Manual">
-            <summary>
-            先保存基准快照，调用 DetectChanges 时再一次性比较并生成记录。
-            </summary>
-        </member>
         <member name="F:AduSkin.Utility.Resouce.ResourceUtility.AduSkin">
             <summary>
             默认控件样式
@@ -10550,6 +10998,22 @@
         <member name="F:AduSkin.Utility.Resouce.ResourceUtility.Color">
             <summary>
             获取主题颜色
+            </summary>
+        </member>
+        <member name="F:AduSkin.Utility.Resouce.ResourceUtility.BaseColorSource">
+            <summary>
+            基础颜色资源路径。
+            </summary>
+        </member>
+        <member name="M:AduSkin.Utility.Resouce.ResourceUtility.GetBaseColorResourceDictionaries">
+            <summary>
+            获取所有已加载的基础色字典（明暗主题也会各自合并 Base.xaml）。
+            </summary>
+            <remarks>在 UI 线程创建快照，调用方重载 Source 时不会破坏正在遍历的合并字典集合。</remarks>
+        </member>
+        <member name="M:AduSkin.Utility.Resouce.ResourceUtility.EnumerateBaseColorResources(System.Windows.ResourceDictionary)">
+            <summary>
+            递归查找嵌套字典，不能只查 Application.Resources 的第一层。
             </summary>
         </member>
         <member name="M:AduSkin.Utility.Resouce.ResourceUtility.GetControlSkin">

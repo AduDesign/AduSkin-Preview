@@ -63,7 +63,7 @@ xmlns:AduAttach="clr-namespace:AduSkin.AdditionalAttributes;assembly=AduSkin"
 | `LayoutAttach` | `DirectionType`：Horizontal / Vertical；`Columns` / `Rows`：int | 支持的表单、字段或布局模板；不会自动改变任意 Panel 的排列 |
 | `PanelAttach` | `Height`、`MaxHeight`、`MinHeight`、`MaxWidth`、`MinWidth`：double | 模板内面板尺寸，例如 ComboBox 下拉面板最大高度 |
 | `HeaderAttach` | `Header`：object；`ContentTemplate`：DataTemplate；`ContentStringFormat`：string；`Visible`：Visibility | 支持的控件头部内容与模板，不能替代所有控件自身的 Header 属性 |
-| `HeaderAttach` | `Height` / `Width`：GridLength；`Padding` / `Margin`：Thickness；`FontSize`：double；`FontWeight`：FontWeight | 头部布局、文字和间距；尺寸可用 Auto 或星号，区别于 double 尺寸 |
+| `HeaderAttach` | `Height` / `Width`：GridLength；`Padding` / `Margin`：Thickness；`FontSize`：double；`FontWeight`：FontWeight | 头部布局、文字和间距；尺寸是否支持 Auto 或星号取决于模板目标，不能把 GridLength 直接当作 double 尺寸 |
 | `ContentAttach` | `Visible`：Visibility；`Height` / `Width`：double；`Padding` / `Margin`：Thickness | 模板内部内容区域，区别于控件外部布局 |
 | `HeaderAttach` / `ContentAttach` | `Background` / `Foreground` / `BorderBrush`：Brush；`BorderThickness`：Thickness；`HorizontalAlignment` / `VerticalAlignment` | 对应头部或内容区域的外观与对齐，不会全局影响子控件 |
 | `StringFormatAttach.StringFormat` | string，注册默认值 `#0.0` | 供支持的模板格式化显示，例如范围滑块提示；普通 TextBlock 用 Binding.StringFormat |
@@ -78,6 +78,8 @@ xmlns:AduAttach="clr-namespace:AduSkin.AdditionalAttributes;assembly=AduSkin"
         Text="{Binding DisplayName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 </AduSkin:AduFormBox>
 ```
+
+`AduWindow` 的标题栏用法见 [窗口与标题栏](controls/Window.um)：`Visible` 控制标题内容和背景，系统按钮由 `SysButtonVisible` 独立控制；`Margin` 作用于标题内容区，不包含背景和系统按钮。`Height` 的类型兼容及拖动区域限制见该文档，不将通用附加属性的全部能力推断为窗口模板均已支持。
 
 ## 加载与空状态
 
@@ -164,5 +166,7 @@ xmlns:AduAttach="clr-namespace:AduSkin.AdditionalAttributes;assembly=AduSkin"
 该行为会重建 TextBlock 的 Inlines；适合普通文本，不应与手工构造的富文本 Inlines 混用。
 
 ## 其他场景的入口
+
+列表和表格的拖拽排序、复制、跨容器移动及指定手柄，见 [DragDrop 使用说明](controls/DragDrop.um)。先核对集合要求与默认处理器行为，需要布局和数据绑定时再读配套 [XAML](controls/DragDrop.Xaml.um) 与 [VM](controls/DragDrop.VM.um)。
 
 按任务查具体控件说明，不默认加载所有高级能力：`RangeAttach` 用于支持的范围控件端点图标等配置，`ChartAttach` / `LegendAttach` 用于图表及图例，`DragDropAttach` 提供拖放入口，`ModalAttach` 提供模态展示入口，`GuideAttach` 用于引导步骤。这些能力需要配套控件、容器或业务处理；不能仅靠设置一个属性就推断完整交互已实现。

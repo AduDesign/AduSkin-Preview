@@ -88,6 +88,80 @@ var openCommand = new RelayCommand<string>(name => OpenItem(name));
 
 如果从代码直接调用 ICommand.Execute，先检查 CanExecute；不要依赖 Execute 自动验证业务条件。普通 UI 命令在 UI 线程创建、调用并刷新状态。
 
+## 视图与视图模型映射
+
+视图与视图模型映射（ViewModel-to-View Mapping）用于根据视图模型（ViewModel）类型自动选择对应视图（View）。在 AduSkin 中，使用根命名空间 `AduSkin` 中的 `ViewDataContextMapping.AddViewTemplate`，通过隐式数据模板注册全局默认映射。通常在程序启动的 UI 线程统一注册所需映射，先于首次展示页面；可配合现有 MVVM 框架使用，不要求更换通知基类或导航体系。
+
+```csharp
+using AduSkin;
+
+// 参数顺序：视图（View）类型在前，视图模型（ViewModel）类型在后。
+ViewDataContextMapping.AddViewTemplate(typeof(AccountView), typeof(AccountViewModel));
+```
+
+该方法向共享字典 `ViewDataContextMapping.Instance` 添加隐式数据模板（`DataTemplate`），以 `DataTemplateKey(视图模型类型)` 为键，模板内容为指定视图。正常加载 `AduSkinTheme` 时，字典会自动合并到应用资源。若应用未加载该主题，需要在 WPF Application 创建后、UI 线程上手动合并一次：
+
+```csharp
+if (!System.Windows.Application.Current.Resources.MergedDictionaries
+    .Contains(ViewDataContextMapping.Instance))
+{
+    System.Windows.Application.Current.Resources.MergedDictionaries
+        .Add(ViewDataContextMapping.Instance);
+}
+```
+
+### 宿主绑定视图模型实例
+
+```xml
+<ContentControl Content="{Binding CurrentPage}" />
+```
+
+`CurrentPage` 保存 ViewModel 实例，而不是 `typeof(...)` 或视图实例。例如在继承 `NotifyPropertyBase` 的宿主 ViewModel 中：
+
+```csharp
+private object _currentPage = new AccountViewModel();
+public object CurrentPage
+{
+    get => _currentPage;
+    set => SetProperty(ref _currentPage, value);
+}
+```
+
+这里 `AccountView` 是应用提供的视图，`AccountViewModel` 可采用上文示例；宿主的 `DataContext` 为包含 `CurrentPage` 的 ViewModel。WPF 按内容类型选择模板，创建视图，并让它继承该内容实例作为 `DataContext`。视图内部绑定 `DisplayName`、`SaveCommand` 等属性和命令；业务编辑值通过绑定传递，无需由宿主按控件名称读取。
+
+视图通常使用带公开无参构造函数的公开 `UserControl`，由 WPF 模板创建；此方法不会通过 DI 容器解析视图，也不会创建 ViewModel。需要依赖的 ViewModel 可先由容器解析，再赋给宿主属性。避免在模板视图的构造函数或 XAML 中重新设置运行时 `DataContext`，以免覆盖传入实例；设计期数据可使用 `d:DataContext`。
+
+### 特定页面覆盖全局模板
+
+全局映射提供默认显示方式。同一 ViewModel 类型在某个页面需要不同视图时，在该页面的资源中定义局部隐式模板，局部模板优先于应用级模板：
+
+```xml
+<UserControl x:Class="MyApp.Views.AccountHostView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:MyApp.ViewModels"
+             xmlns:views="clr-namespace:MyApp.Views">
+    <UserControl.Resources>
+        <DataTemplate DataType="{x:Type vm:AccountViewModel}">
+            <views:AccountCompactView />
+        </DataTemplate>
+    </UserControl.Resources>
+    <ContentControl Content="{Binding CurrentPage}" />
+</UserControl>
+```
+
+示例中的命名空间和视图由业务项目提供。局部资源只影响其作用域，不修改其他页面的全局默认映射。当前 `AddViewTemplate` 没有指定局部资源字典的重载；再次调用它仍写入全局字典，同一视图模型类型重复注册会保留第一次映射，不能实现页面级覆盖。
+
+同一宿主还需要按数据状态动态选择不同视图时，可显式使用 `DataTemplateSelector`。匹配异常时检查宿主绑定、运行时内容类型、局部模板以及显式 `ContentTemplate` / `ContentTemplateSelector` 设置。
+
+### 注册开销与生命周期
+
+注册只创建模板定义、`FrameworkElementFactory` 并添加资源，不会立即实例化对应视图或 ViewModel。因此通常可以在启动时集中注册，无需为了避免提前创建页面而把注册延迟到导航时。大量映射的具体耗时仍应按应用规模测量；不要把该机制当作所有页面的预加载。
+
+视图创建、XAML 加载、绑定和布局主要发生在模板实际展示时。若启动时同时构造全部 ViewModel，构造函数中的数据加载或订阅会产生额外开销，应按业务需要创建上下文。注册和资源修改在 UI 线程进行，不要在每次页面切换或刷新时重复注册。
+
+映射不提供页面实例缓存、导航历史、ViewModel 释放或业务生命周期管理，这些沿用应用自身方案。
+
 ## 撤销与重做
 
 编辑会话的历史管理、属性和集合监听、自定义操作及生命周期见 [UndoRedoManager 使用说明](extendeds/UndoRedoManager.um)。
