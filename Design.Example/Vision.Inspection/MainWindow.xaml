@@ -7,13 +7,14 @@
                                VerticalAlignment="Center" ToolTip="{DynamicResource ThemeSwitchLabel}"
                                AutomationProperties.Name="{DynamicResource ThemeSwitchLabel}">
                 <Path Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeLineJoin="Round"
-                      Data="{DynamicResource ThemeSwitchIcon}"
+                      Tag="{DynamicResource IsDarkTheme}" Style="{StaticResource ThemeSwitchIconStyle}"
                       Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=AduSkin:AduButton}}"/>
             </AduSkin:AduButton>
         </StackPanel>
     </AduSkin:AduWindow.Menu>
     <Grid>
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="28"/>
@@ -24,7 +25,8 @@
                 <TextBlock Text="工单 MO-261210-008    /    产品 A17    /    配方 A17-R03"/>
             </DockPanel>
         </Border>
-        <Grid Grid.Row="1" Margin="16,12">
+        <parts:InspectionStatistics Grid.Row="1" Margin="16,12,16,0"/>
+        <Grid Grid.Row="2" Margin="16,12">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -48,12 +50,20 @@
                         </StackPanel>
                     </DockPanel>
                     <parts:ImageViewport Grid.Row="1"/>
-                    <parts:HistoryReview Grid.Row="2" Margin="0,12,0,0"/>
+                    <Grid Grid.Row="2" Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.65*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <parts:HistoryReview/>
+                        <parts:InspectionTrend Grid.Column="2"/>
+                    </Grid>
                 </Grid>
                 <parts:ResultPanel Grid.Column="1"/>
             </Grid>
         </Grid>
-        <Border Grid.Row="2" Background="{DynamicResource Workspace.Chrome}" Padding="16,5">
+        <Border Grid.Row="3" Background="{DynamicResource Workspace.Chrome}" Padding="16,5">
             <TextBlock Text="本地模拟 · 无真实设备指令 · AduSkin 当前源码程序集" Style="{StaticResource Muted}" FontSize="11"/>
         </Border>
     </Grid>

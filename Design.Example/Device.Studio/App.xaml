@@ -6,6 +6,26 @@
                 <ResourceDictionary Source="Resources/Design.xaml"/>
                 <ResourceDictionary Source="Resources/Light.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+
+            <Geometry x:Key="ThemeSunIcon">M12,8 A4,4 0 1 1 12,16 A4,4 0 1 1 12,8 M12,2 V5 M12,19 V22 M2,12 H5 M19,12 H22 M5,5 L7,7 M17,17 L19,19 M5,19 L7,17 M17,7 L19,5</Geometry>
+            <Geometry x:Key="ThemeMoonIcon">M20,15 A8.5,8.5 0 0 1 9,4 A8.5,8.5 0 1 0 20,15 Z</Geometry>
+            <Style x:Key="ThemeSwitchIconStyle" TargetType="Path">
+                <Setter Property="Data" Value="{StaticResource ThemeMoonIcon}"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
+                        <Setter Property="Data" Value="{StaticResource ThemeSunIcon}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="ConnectionStateIcon" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+                <Setter Property="Text" Value="&#xE711;"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Connected}" Value="True">
+                        <Setter Property="Text" Value="&#xE73E;"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

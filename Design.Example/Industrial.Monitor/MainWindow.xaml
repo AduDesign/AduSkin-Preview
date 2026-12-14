@@ -7,7 +7,7 @@
                                VerticalAlignment="Center" ToolTip="{DynamicResource ThemeSwitchLabel}"
                                AutomationProperties.Name="{DynamicResource ThemeSwitchLabel}">
                 <Path Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeLineJoin="Round"
-                      Data="{DynamicResource ThemeSwitchIcon}"
+                      Tag="{DynamicResource IsDarkTheme}" Style="{StaticResource ThemeSwitchIconStyle}"
                       Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=AduSkin:AduButton}}"/>
             </AduSkin:AduButton>
         </StackPanel>

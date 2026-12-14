@@ -3,18 +3,7 @@
         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel>
             <TextBlock Text="产线运行状态" Style="{StaticResource Muted}"/>
             <StackPanel Orientation="Horizontal" Margin="0,8,0,16">
-                <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="20" VerticalAlignment="Center" Margin="0,0,10,0">
-                    <TextBlock.Style>
-                        <Style TargetType="TextBlock">
-                            <Setter Property="Text" Value="&#xE769;"/>
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding Running}" Value="True">
-                                    <Setter Property="Text" Value="&#xE768;"/>
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </TextBlock.Style>
-                </TextBlock>
+                <TextBlock Style="{StaticResource ProductionStateIcon}" FontSize="20" VerticalAlignment="Center" Margin="0,0,10,0"/>
                 <TextBlock Text="{Binding RunLabel}" FontSize="30" FontWeight="SemiBold"/>
             </StackPanel>
             <TextBlock Text="工单完成进度" Margin="0,0,0,6"/>

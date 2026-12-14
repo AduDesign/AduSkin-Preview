@@ -8,9 +8,11 @@
 
 | 页面 | 入口 | 角色与任务 | 场景 | 区域组件 | 状态归属 | 实现 / 验证 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 表面质量检测 | 启动窗口 | 质检人员采集、判定、冻结图像复核 | Inspection | ImageViewport、HistoryReview、ResultPanel | InspectionVm 统一协调当前任务与区域状态，组件继承 DataContext | 已实现 / 构建、模拟命令及实际 WPF 渲染已验证 |
+| 表面质量检测 | 启动窗口 | 质检人员采集、判定、冻结图像复核 | Inspection | InspectionStatistics、ImageViewport、HistoryReview、InspectionTrend、ResultPanel | InspectionVm 统一协调当前任务与区域状态，组件继承 DataContext | 已实现 / 构建、模拟命令及实际 WPF 渲染已验证 |
 
 页面 MainWindow 负责外壳和区域布局；Features/Inspection/Views 中的组件维护区域展示。没有独立生命周期的区域不额外复制 ViewModel。模拟数据与设备指令全部为本地演示，图像为合成样本。
+
+统计为本次演示累计值，历史回看和筛选不会改变统计口径。双图显示同一帧的原始画面和标注结果，共用缩放设置。外径趋势按采集顺序显示最近 12 件相对 38.00 mm 的偏差，使用 μm 显示细微变化。
 
 ## 本次验证
 

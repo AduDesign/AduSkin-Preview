@@ -1,0 +1,24 @@
+<UserControl x:Class="VisionInspection.Features.Inspection.Views.InspectionTrend"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:AduSkin="clr-namespace:AduSkin.Controls;assembly=AduSkin"
+             xmlns:AduAttach="clr-namespace:AduSkin.AdditionalAttributes;assembly=AduSkin">
+    <Border Style="{StaticResource Panel}" Padding="12,8">
+        <DockPanel>
+            <StackPanel DockPanel.Dock="Top" Margin="0,0,0,4">
+                <TextBlock Text="外径趋势" FontWeight="SemiBold"/>
+                <TextBlock Text="最近 12 件 · 相对 38.00 mm 的偏差（μm）" Style="{StaticResource Muted}" Margin="0,4,0,0"/>
+            </StackPanel>
+            <AduSkin:AduLineChart Series="{Binding DiameterTrend, Mode=OneWay}"
+                                  Background="Transparent" Foreground="{DynamicResource NormalForeground}"
+                                  AduAttach:ChartAttach.IsDrawingAxes="True"
+                                  AduAttach:ChartAttach.IsDrawingGrid="True"
+                                  AduAttach:ChartAttach.IsDrawingLegend="False"
+                                  AduAttach:ChartAttach.IsDrawingXAxisValues="False"
+                                  AduAttach:ChartAttach.IsDrawingYAxisValues="True"
+                                  AduAttach:ChartAttach.EnableLoadAnimation="False"
+                                  AduAttach:ChartAttach.ShowPoints="True"
+                                  AduAttach:ChartAttach.PointSize="4"/>
+        </DockPanel>
+    </Border>
+</UserControl>
