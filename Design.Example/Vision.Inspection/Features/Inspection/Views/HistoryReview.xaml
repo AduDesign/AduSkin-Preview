@@ -11,7 +11,7 @@
             <TextBlock Text="检测记录 / 选择一行冻结并复核" FontWeight="SemiBold" VerticalAlignment="Center"/>
         </DockPanel>
         <Grid Grid.Row="1">
-            <AduSkin:AduDataGrid Foreground="{DynamicResource NormalForeground}" ItemsSource="{Binding HistoryView}" SelectedItem="{Binding Selected}" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" HeadersVisibility="Column" RowHeight="34" BorderThickness="0" FontSize="12">
+            <AduSkin:AduDataGrid Foreground="{DynamicResource NormalForeground}" ItemsSource="{Binding HistoryView}" SelectedItem="{Binding Selected}" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" HeadersVisibility="Column" RowHeight="34" GridLinesVisibility="Horizontal" BorderThickness="0" FontSize="12">
                 <AduSkin:AduDataGrid.Columns>
                     <AduSkin:AduDataGridTextColumn Header="工件编号" Binding="{Binding Name}" Width="135">
                         <AduSkin:AduDataGridTextColumn.ElementStyle>

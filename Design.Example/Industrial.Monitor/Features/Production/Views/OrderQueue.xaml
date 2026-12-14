@@ -7,7 +7,7 @@
             </Grid.RowDefinitions>
             <TextBlock Text="本班生产任务" Style="{StaticResource Heading}"/>
             <Grid Grid.Row="1">
-                <AduSkin:AduDataGrid Foreground="{DynamicResource NormalForeground}" ItemsSource="{Binding Queue}"  AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" HeadersVisibility="Column" RowHeight="34" BorderThickness="0" FontSize="12">
+                <AduSkin:AduDataGrid Foreground="{DynamicResource NormalForeground}" ItemsSource="{Binding Queue}"  AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" HeadersVisibility="Column" RowHeight="34" GridLinesVisibility="Horizontal" BorderThickness="0" FontSize="12">
                     <AduSkin:AduDataGrid.Columns>
                         <AduSkin:AduDataGridTextColumn Header="状态" Binding="{Binding Time}" Width="70">
                             <AduSkin:AduDataGridTextColumn.ElementStyle>
