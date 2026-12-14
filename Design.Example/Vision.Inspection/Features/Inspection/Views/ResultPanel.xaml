@@ -23,7 +23,7 @@
                 <TextBlock Text="处理总耗时 18.1 ms / 合成样本" Style="{StaticResource Muted}"/>
             </StackPanel>
             <StackPanel Grid.Row="2">
-                <AduSkin:AduCheckBox Content="显示 ROI 与缺陷标注" IsChecked="{Binding Overlay}" Margin="0,0,0,16" FontSize="13"/>
+                <AduSkin:AduSwitch Content="显示 ROI 与缺陷标注" IsChecked="{Binding Overlay}" Margin="0,0,0,16" FontSize="13"/>
                 <TextBlock Text="画面缩放 / 0.6× – 2.0×" Style="{StaticResource Muted}"/>
                 <AduSkin:AduSlider Minimum="0.6" Maximum="2" Value="{Binding Zoom}" Margin="0,12,0,0"/>
             </StackPanel>

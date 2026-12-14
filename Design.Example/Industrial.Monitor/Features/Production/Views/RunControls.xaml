@@ -2,7 +2,21 @@
     <Border Style="{StaticResource Panel}" Padding="20">
         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel>
             <TextBlock Text="产线运行状态" Style="{StaticResource Muted}"/>
-            <TextBlock Text="{Binding RunLabel}" FontSize="30" FontWeight="SemiBold" Margin="0,8,0,16"/>
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,16">
+                <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="20" VerticalAlignment="Center" Margin="0,0,10,0">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Text" Value="&#xE769;"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Running}" Value="True">
+                                    <Setter Property="Text" Value="&#xE768;"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+                <TextBlock Text="{Binding RunLabel}" FontSize="30" FontWeight="SemiBold"/>
+            </StackPanel>
             <TextBlock Text="工单完成进度" Margin="0,0,0,6"/>
             <AduSkin:AduProgressBar Minimum="0" Maximum="100" Value="{Binding Progress, Mode=OneWay}" ProgressBarHeight="6" Hint="" Background="{DynamicResource PrimaryBrush}" AduAttach:HeaderAttach.Visible="Collapsed"/>
             <TextBlock Text="{Binding Progress, StringFormat={}{0:F1}%}" Margin="0,6,0,18"/>

@@ -3,7 +3,13 @@
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" MinHeight="40" Margin="16,0,0,0">
             <TextBlock Text="设备调试 / GIGE VISION" VerticalAlignment="Center" Style="{StaticResource Muted}"/>
             <TextBlock Text="本地模拟" Margin="20,0,12,0" VerticalAlignment="Center" Style="{StaticResource Muted}"/>
-            <AduSkin:AduButton Content="切换明暗" Click="ToggleTheme" VerticalAlignment="Center"/>
+            <AduSkin:AduButton MinWidth="0" Width="34" Height="30" Padding="0" Click="ToggleTheme"
+                               VerticalAlignment="Center" ToolTip="{DynamicResource ThemeSwitchLabel}"
+                               AutomationProperties.Name="{DynamicResource ThemeSwitchLabel}">
+                <Path Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeLineJoin="Round"
+                      Data="{DynamicResource ThemeSwitchIcon}"
+                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=AduSkin:AduButton}}"/>
+            </AduSkin:AduButton>
         </StackPanel>
     </AduSkin:AduWindow.Menu>
     <Grid>
@@ -15,7 +21,21 @@
         <Border Grid.Row="0" Background="{DynamicResource Workspace.Surface}" Padding="20,9" BorderBrush="{DynamicResource Workspace.Line}" BorderThickness="0,0,0,1">
             <DockPanel>
                 <AduSkin:AduButton DockPanel.Dock="Right" Content="{Binding ConnectLabel}" Command="{Binding Connect}"/>
-                <TextBlock DockPanel.Dock="Right" Text="{Binding Connection}" VerticalAlignment="Center" Margin="0,0,16,0"/>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,16,0">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center" Margin="0,0,7,0">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Text" Value="&#xE711;"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Connected}" Value="True">
+                                        <Setter Property="Text" Value="&#xE73E;"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <TextBlock Text="{Binding Connection}" VerticalAlignment="Center"/>
+                </StackPanel>
                 <TextBlock Text="{Binding SelectedDevice.Name}" FontWeight="SemiBold" VerticalAlignment="Center"/>
             </DockPanel>
         </Border>

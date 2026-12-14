@@ -3,7 +3,13 @@
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" MinHeight="40" Margin="16,0,0,0">
             <TextBlock Text="视觉检测 / CAM-01" VerticalAlignment="Center" Style="{StaticResource Muted}"/>
             <TextBlock Text="本地模拟" Margin="20,0,12,0" VerticalAlignment="Center" Style="{StaticResource Muted}"/>
-            <AduSkin:AduButton Content="切换明暗" Click="ToggleTheme" VerticalAlignment="Center"/>
+            <AduSkin:AduButton MinWidth="0" Width="34" Height="30" Padding="0" Click="ToggleTheme"
+                               VerticalAlignment="Center" ToolTip="{DynamicResource ThemeSwitchLabel}"
+                               AutomationProperties.Name="{DynamicResource ThemeSwitchLabel}">
+                <Path Width="16" Height="16" Stretch="Uniform" StrokeThickness="1.5" StrokeLineJoin="Round"
+                      Data="{DynamicResource ThemeSwitchIcon}"
+                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=AduSkin:AduButton}}"/>
+            </AduSkin:AduButton>
         </StackPanel>
     </AduSkin:AduWindow.Menu>
     <Grid>
